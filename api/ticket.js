@@ -1,4 +1,5 @@
 const tls = require('tls');
+const net = require('net');
 
 // 极简 SMTP 客户端：不依赖任何第三方包，只用 Node 内置 tls
 function createSession(socket) {
@@ -50,18 +51,41 @@ function b64(s) {
 }
 
 async function sendMail({ host, port, user, pass, from, to, subject, text }) {
-  const socket = tls.connect({ host, port, servername: host, rejectUnauthorized: true });
-  await new Promise((res, rej) => {
-    socket.once('secureConnect', res);
-    socket.once('error', rej);
-  });
+  const useStartTLS = Number(port) === 587;
+  let socket;
+  if (useStartTLS) {
+    socket = net.connect({ host, port });
+    await new Promise((res, rej) => {
+      socket.once('connect', res);
+      socket.once('error', rej);
+    });
+  } else {
+    socket = tls.connect({ host, port, servername: host, rejectUnauthorized: true });
+    await new Promise((res, rej) => {
+      socket.once('secureConnect', res);
+      socket.once('error', rej);
+    });
+  }
 
-  const s = createSession(socket);
+  let s = createSession(socket);
   const greet = await s.expect();
   if (greet.code !== 220) throw new Error('greet ' + greet.text);
 
   let r = await s.cmd('EHLO yunxi-site');
   if (r.code !== 250) throw new Error('ehlo ' + r.text);
+
+  if (useStartTLS) {
+    r = await s.cmd('STARTTLS');
+    if (r.code !== 220) throw new Error('starttls ' + r.text);
+    socket = tls.connect({ socket, servername: host, rejectUnauthorized: true });
+    await new Promise((res, rej) => {
+      socket.once('secureConnect', res);
+      socket.once('error', rej);
+    });
+    s = createSession(socket);
+    r = await s.cmd('EHLO yunxi-site');
+    if (r.code !== 250) throw new Error('ehlo2 ' + r.text);
+  }
 
   r = await s.cmd('AUTH LOGIN');
   if (r.code !== 334) throw new Error('auth ' + r.text);
@@ -134,9 +158,11 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const user = process.env.TICKET_SMTP_USER || '';
+  const user = process.env.TICKET_SMTP_USER || 'tieniys@outlook.com';
   const pass = process.env.TICKET_SMTP_PASS || '';
-  const to = process.env.TICKET_MAIL_TO || user;
+  const to = process.env.TICKET_MAIL_TO || 'tieniys@outlook.com';
+  const host = process.env.TICKET_SMTP_HOST || 'smtp-mail.outlook.com';
+  const port = Number(process.env.TICKET_SMTP_PORT || 587);
 
   if (!user || !pass) {
     res.status(503).json({ ok: false, error: '工单通道尚未配置，请稍后重试' });
@@ -159,11 +185,11 @@ module.exports = async (req, res) => {
 
   try {
     await sendMail({
-      host: 'smtp.163.com',
-      port: 465,
+      host,
+      port,
       user,
       pass,
-      from: user,
+      from: process.env.TICKET_MAIL_FROM || user,
       to,
       subject: `【云喜互联工单】${topic || '新工单'} ${no}`,
       text,
