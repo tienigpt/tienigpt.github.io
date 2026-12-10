@@ -201,6 +201,18 @@ def main():
         except Exception as e:  # 单页失败不影响整体
             data.setdefault("errors", []).append(f"{key}: {e}")
 
+    # 数据健全性检查：防止抓取到无价格页面（如境外出口返回其他币种）覆盖好数据
+    bad = []
+    if len(data["domains"]) < 200:
+        bad.append(f"域名表格异常，仅 {len(data['domains'])} 条")
+    for k in ("hosting", "ssl"):
+        for it in data.get(k, []):
+            if it.get("price") is None:
+                bad.append(f"{k} 缺少价格：{it.get('name')}")
+    if bad:
+        print("抓取校验失败，未写入：" + "；".join(bad[:3]))
+        sys.exit(2)
+
     out = sys.argv[1] if len(sys.argv) > 1 else "products.json"
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
