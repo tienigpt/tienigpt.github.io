@@ -1,0 +1,60 @@
+name: Sync Products & Deploy
+
+on:
+  schedule:
+    - cron: "20 20 * * *"   # 每天 UTC 20:20 = 北京时间 04:20
+  workflow_dispatch:
+
+concurrency:
+  group: netlify-deploy
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch reseller prices
+        run: python3 sync-products.py products.json
+
+      - name: Commit if prices really changed
+        run: |
+          chg=$(git diff -U0 -- products.json | grep -E '^[+-][^+-]' | grep -v 'synced_at' | head -5)
+          if [ -z "$chg" ]; then
+            git checkout -- products.json
+            echo "价格无变化，跳过提交"
+          else
+            echo "检测到价格变化："; echo "$chg"
+            git config user.name "price-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add products.json
+            git commit -m "chore: 同步代理商价格 $(date -u +%F)"
+            git push
+          fi
+
+      - name: Build site zip
+        run: |
+          mkdir -p out
+          for f in index.html style.css app.js products.json logo.png favicon.png favicon.ico apple-touch-icon.png bgm.mp3; do
+            if [ -f "$f" ]; then cp "$f" out/; fi
+          done
+          cd out && zip -q -r ../site.zip . && cd ..
+          ls -lh site.zip
+
+      - name: Upload to Netlify
+        env:
+          NF_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NF_SITE: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          NF_SITE="$(printf '%s' "$NF_SITE" | tr -d '[:space:]')"
+          NF_TOKEN="$(printf '%s' "$NF_TOKEN" | tr -d '[:space:]')"
+          url="https://api.netlify.com/api/v1/sites/${NF_SITE}/deploys"
+          resp=$(curl -sS -X POST -H "Authorization: Bearer ${NF_TOKEN}" -H "Content-Type: application/zip" --data-binary @site.zip "$url")
+          echo "$resp" | head -c 600
+          case "$resp" in
+            *'"state"'*) echo "部署请求已提交";;
+            *) echo "部署请求失败"; exit 1;;
+          esac

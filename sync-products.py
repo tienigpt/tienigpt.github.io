@@ -171,7 +171,35 @@ def parse_terms(html):
     return terms
 
 
+def load_prev(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def merge(prev, new):
+    """按品类合并：新数据可用则替换，否则保留旧数据，避免坏数据覆盖。"""
+    out = dict(new)
+    for k in ("domains", "hosting", "ssl", "servers", "email", "backup"):
+        newv = new.get(k) or []
+        oldv = prev.get(k) or []
+        ok = len(newv) > 0
+        if ok and k in ("hosting", "ssl", "servers", "email", "backup"):
+            ok = all(it.get("price") is not None for it in newv)
+        if ok and k == "domains":
+            ok = len(newv) >= 200
+        if not ok and oldv:
+            out[k] = oldv
+    if prev.get("hosting_terms") and not new.get("hosting_terms"):
+        out["hosting_terms"] = prev["hosting_terms"]
+    return out
+
+
 def main():
+    out_path = sys.argv[1] if len(sys.argv) > 1 else "products.json"
+    prev = load_prev(out_path)
     data = {
         "synced_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
         "source": BASE,
@@ -201,19 +229,16 @@ def main():
         except Exception as e:  # 单页失败不影响整体
             data.setdefault("errors", []).append(f"{key}: {e}")
 
-    # 数据健全性检查：防止抓取到无价格页面（如境外出口返回其他币种）覆盖好数据
-    bad = []
-    if len(data["domains"]) < 200:
-        bad.append(f"域名表格异常，仅 {len(data['domains'])} 条")
-    for k in ("hosting", "ssl"):
-        for it in data.get(k, []):
-            if it.get("price") is None:
-                bad.append(f"{k} 缺少价格：{it.get('name')}")
-    if bad:
-        print("抓取校验失败，未写入：" + "；".join(bad[:3]))
-        sys.exit(2)
+    data = merge(prev, data)
 
-    out = sys.argv[1] if len(sys.argv) > 1 else "products.json"
+    # 兜底校验：合并后仍无有效域名价格则视为失败，保留原文件
+    good = [d for d in data.get("domains", []) if d.get("y1")]
+    if len(good) < 100:
+        print(f"校验失败：有效域名价格仅 {len(good)} 条，未写入")
+        sys.exit(2)
+    data["domains"] = good
+
+    out = out_path
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
 
