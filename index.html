@@ -37,6 +37,7 @@
         <a href="about.html">关于</a>
       <a href="payments.html" data-i18n="nav.deals">付款方式</a>
         <a href="agency.html">代理商中心</a>
+        <a href="policies.html">政策与法规</a>
     </nav>
       <div class="nav-actions">
         <a class="btn-ghost-sm" href="pay.html" style="text-decoration:none;display:inline-flex;align-items:center">扫码下单</a>
@@ -76,10 +77,43 @@
             <b>云喜互联</b>
           </div>
           <div class="hero-badges">
-            <div class="hbadge"><b>120,000+</b><span data-i18n="badge.domains">Domains Managed</span></div>
-            <div class="hbadge"><b>99.9%</b><span data-i18n="badge.uptime">Uptime</span></div>
-            <div class="hbadge"><b>38,000+</b><span data-i18n="badge.customers">Happy Customers</span></div>
-            <div class="hbadge"><b>24/7</b><span data-i18n="badge.support">Support</span></div>
+            <div class="hbadge"><b>ResellerClub</b><span data-i18n="badge.domains">上游直连</span></div>
+            <div class="hbadge"><b>先报价</b><span data-i18n="badge.uptime">确认金额再付</span></div>
+            <div class="hbadge"><b>工单</b><span data-i18n="badge.customers">1 个工作日内回</span></div>
+            <div class="hbadge"><b>隐私</b><span data-i18n="badge.support">不上公开页面</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:8px" id="plain">
+      <style>
+        .plain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+        .plain-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;box-shadow:var(--shadow)}
+        .plain-card .n{display:inline-flex;width:26px;height:26px;border-radius:9px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+        .plain-card h3{font-size:16px;color:var(--primary-dark);margin:0 0 8px}
+        .plain-card p{font-size:13.8px;color:var(--muted);line-height:1.85;margin:0}
+        .plain-card a{color:var(--primary-dark);font-weight:600}
+        @media(max-width:860px){.plain-grid{grid-template-columns:1fr}}
+      </style>
+      <div class="wrap">
+        <h2 class="sec-title">第一次来，看这三件事就够了</h2>
+        <p class="sec-sub">不用懂技术名词。下面三句话说完我们是干什么的、钱怎么付、出了问题找谁。</p>
+        <div class="plain-grid">
+          <div class="plain-card">
+            <span class="n">1</span>
+            <h3>我们卖的是「服务」，不是资源</h3>
+            <p>域名、主机的所有权在上游服务商（ResellerClub 等），我们负责帮你挑、帮你下单、帮你配好。所以站上标的价 = 上游成本 + 服务费，<a href="about.html">服务费怎么算</a>。</p>
+          </div>
+          <div class="plain-card">
+            <span class="n">2</span>
+            <h3>先看清楚金额，再付钱</h3>
+            <p>选好产品 → 生成订单号 → 支付宝/微信付款并备注订单号 → 回站提交。不自动续费、不偷偷扣款，不会用你的账号做别的操作。<a href="pay.html">去下单</a>。</p>
+          </div>
+          <div class="plain-card">
+            <span class="n">3</span>
+            <h3>有事只走工单，不留手机号</h3>
+            <p>页面不放姓名、手机、私人邮箱，所有沟通在<a href="tickets.html">工单</a>里留痕，1 个工作日内回复。依据哪些法规、受上游哪些政策约束，见<a href="policies.html">政策与法规</a>。</p>
           </div>
         </div>
       </div>
@@ -160,16 +194,16 @@
         <h2 class="sec-title" data-i18n="trust.title">Why choose us</h2>
         <p class="sec-sub" data-i18n="trust.sub">Straightforward service, honest pricing.</p>
         <div class="stats">
-          <div class="stat"><b class="count" data-target="120000">0</b><span data-i18n="stats.domains">Domains Managed</span></div>
-          <div class="stat"><b class="count" data-target="38000">0</b><span data-i18n="stats.customers">Happy Customers</span></div>
-          <div class="stat"><b class="count" data-target="99" data-suffix="%">0</b><span data-i18n="stats.uptime">Uptime</span></div>
-          <div class="stat"><b class="count" data-target="24" data-suffix="/7">0</b><span data-i18n="stats.support">Support</span></div>
+          <div class="stat"><b>490791</b><span data-i18n="stats.domains">上游代理编号</span></div>
+          <div class="stat"><b>10 分钟</b><span data-i18n="stats.customers">到账后开始办理</span></div>
+          <div class="stat"><b>1 个工作日</b><span data-i18n="stats.uptime">工单回复时限</span></div>
+          <div class="stat"><b>0 个</b><span data-i18n="stats.support">页面公开的手机号</span></div>
         </div>
         <div class="grid-features">
-          <div class="feature"><div class="icon">📡</div><h3 data-i18n="f.net">Reliable Network</h3><p data-i18n="f.netd">High availability and stable connectivity.</p></div>
-          <div class="feature"><div class="icon">🛡️</div><h3 data-i18n="f.sec">Secure &amp; Protected</h3><p data-i18n="f.secd">SSL and account protection included by default.</p></div>
-          <div class="feature"><div class="icon">🤖</div><h3 data-i18n="f.ai">AI Assistant</h3><p data-i18n="f.aid">Instant answers whenever you need help.</p></div>
-          <div class="feature"><div class="icon">🎧</div><h3 data-i18n="f.sup">24/7 Support</h3><p data-i18n="f.supd">Reach our team through email or chat.</p></div>
+          <div class="feature"><div class="icon">📡</div><h3>资源在你名下</h3><p>域名、主机的持有人和实名信息都是你，我们只做代购与配置，不做二次转租。</p></div>
+          <div class="feature"><div class="icon">🧾</div><h3>价钱写得明白</h3><p>站上价格＝上游成本＋服务费，服务费怎么算单列一页，付款前先确认金额。</p></div>
+          <div class="feature"><div class="icon">📝</div><h3>全程工单留痕</h3><p>不用加微信、不打电话。每一步都有工单编号，日后有据可查。</p></div>
+          <div class="feature"><div class="icon">🔒</div><h3>不收集隐私</h3><p>页面不放也不收手机号，邮箱只用于发开通信息和工单回复。</p></div>
         </div>
       </div>
     </section>
@@ -186,23 +220,16 @@
         <h2 class="sec-title" data-i18n="guard.title">Why you're covered</h2>
         <p class="sec-sub" data-i18n="guard.sub">Reliable after-sales protection behind every service.</p>
         <div class="guard-grid">
-          <div class="guard"><div class="g-icon">🛟</div><h3 data-i18n="g1.t">24/7 Support</h3><p data-i18n="g1.d">Reach our team anytime you need help.</p></div>
-          <div class="guard"><div class="g-icon">💾</div><h3 data-i18n="g2.t">Scheduled Backups</h3><p data-i18n="g2.d">Regular data backups keep your work safe.</p></div>
-          <div class="guard"><div class="g-icon">⚡</div><h3 data-i18n="g3.t">Fast Response</h3><p data-i18n="g3.d">Issues are picked up and resolved quickly.</p></div>
-          <div class="guard"><div class="g-icon">🔐</div><h3 data-i18n="g4.t">Secure &amp; Private</h3><p data-i18n="g4.d">Traffic encrypted and account protected.</p></div>
-          <div class="guard"><div class="g-icon">📜</div><h3 data-i18n="g5.t">Authorized Service</h3><p data-i18n="g5.d">Legitimate channel with clear terms.</p></div>
-          <div class="guard"><div class="g-icon">🔁</div><h3 data-i18n="g6.t">Flexible Refund</h3><p data-i18n="g6.d">Fair policy if something doesn't fit.</p></div>
+          <div class="guard"><div class="g-icon">🛟</div><h3>1 个工作日内回复</h3><p>工单提交后 1 个工作日内给答复，复杂问题同步上游处理进度。</p></div>
+          <div class="guard"><div class="g-icon">💾</div><h3>开通信息发邮箱</h3><p>账号、密码、面板地址只发你留的邮箱，站内不留存明文密码。</p></div>
+          <div class="guard"><div class="g-icon">⚡</div><h3>到账即办理</h3><p>核对到账后一般 10 分钟内开始，域名解析与证书部署当天完成。</p></div>
+          <div class="guard"><div class="g-icon">🔐</div><h3>不做多余操作</h3><p>不代你开通分期、不自动续费、不动你账号里的其他业务。</p></div>
+          <div class="guard"><div class="g-icon">📜</div><h3>条款先摆出来</h3><p>上游政策与国内法规依据集中在「政策与法规」页，能点开原文核对。</p></div>
+          <div class="guard"><div class="g-icon">🔁</div><h3>退款按条款</h3><p>未下单全退、已开通按剩余周期折算，规则写在服务条款第六条。</p></div>
         </div>
       </div>
     </section>
 
-    <section>
-      <div class="wrap">
-        <h2 class="sec-title" data-i18n="testi.title">What our customers say</h2>
-        <p class="sec-sub" data-i18n="testi.sub">Real feedback from individuals and businesses online.</p>
-        <div class="testi-grid" id="testiGrid"></div>
-      </div>
-    </section>
 
     <section style="padding-top:0">
       <div class="wrap">
@@ -214,20 +241,19 @@
 
     <section>
       <div class="wrap">
-        <h2 class="sec-title" data-i18n="contact.title">Contact us</h2>
-        <p class="sec-sub" data-i18n="contact.sub">Leave a message or reach us directly.</p>
+        <h2 class="sec-title">怎么联系我们</h2>
+        <p class="sec-sub">只有一种方式：提交工单。这样有编号、有记录，出了分歧能对着记录说清楚。</p>
         <div class="contact-grid">
           <div class="contact-info">
-            <div class="ci-line"><span class="ic">✉️</span><span>提交工单</span></div>
-            <div class="ci-line"><span class="ic">🕐</span><span data-i18n="contact.hours">7×24 online support</span></div>
+            <div class="ci-line"><span class="ic">📝</span><span><a href="tickets.html" style="color:var(--primary-dark);font-weight:600">打开工单页 →</a> 填一句「想买什么 / 遇到什么问题」就够了</span></div>
+            <div class="ci-line"><span class="ic">⏱️</span><span>1 个工作日内回复；域名、证书类问题当天处理</span></div>
+            <div class="ci-line"><span class="ic">🔒</span><span>不要求留手机号；邮箱只用于回工单和发开通信息</span></div>
+            <div class="ci-line"><span class="ic">📄</span><span>涉及合规范围的问题，先看<a href="policies.html" style="color:var(--primary-dark)">政策与法规</a>再提交</span></div>
           </div>
-          <form class="contact-form" onsubmit="return submitContact(event)">
-            <div class="field"><label data-i18n="contact.name">Name</label><input type="text" id="ctName"></div>
-            <div class="field"><label data-i18n="contact.email">Email</label><input type="text" id="ctEmail"></div>
-            <div class="field"><label data-i18n="contact.msg">Message</label><textarea id="ctMsg" rows="4"></textarea></div>
-            <button class="submit" type="submit" data-i18n="contact.send">Send message</button>
-            <div class="form-hint" id="ctHint"></div>
-          </form>
+          <div>
+            <a class="btn btn-solid" href="tickets.html" style="display:inline-flex;text-decoration:none">去提交工单</a>
+            <p style="font-size:13px;color:var(--muted);line-height:1.9;margin-top:14px">不需要注册账号，也不需要留电话。工单提交后会给你一个「YX」开头的编号，后续追问只要报编号。</p>
+          </div>
         </div>
       </div>
     </section>
@@ -351,15 +377,15 @@
   <div class="chat-panel" id="chatPanel">
     <div class="chat-head">
       <div class="row">
-        <div class="avatar">🤖</div>
+        <div class="avatar">🧭</div>
         <div><b data-i18n="chat.name">Yunxi AI Assistant</b><div class="status" data-i18n="chat.online">Online · typically replies instantly</div></div>
       </div>
     </div>
     <div class="chat-body" id="chatBody"></div>
     <div class="chips" id="chatChips"></div>
     <div class="chat-input">
-      <input type="text" id="chatInput" data-i18n-ph="chat.ph" placeholder="Type your message...">
-      <button onclick="sendChat()">➤</button>
+      <input type="text" id="chatInput" placeholder="这里不收留言，点右边按钮去工单" readonly onclick="location.href='tickets.html'">
+      <button onclick="location.href='tickets.html'">去工单</button>
     </div>
   </div>
   <div class="chat-fab" id="chatFab" onclick="toggleChat()">💬</div>

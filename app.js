@@ -1,11 +1,11 @@
 var I18N = {
       en:{
         "nav.domains":"Domains","nav.hosting":"Hosting","nav.email":"Email","nav.ssl":"SSL","nav.deals":"Deals","nav.login":"Login","nav.signup":"Sign up",
-        "hero.eyebrow":"☁️ Domains, Hosting & Web Services","hero.title1":"One platform,","hero.title2":"everything online",
+        "hero.eyebrow":"Technical service · We buy & set it up for you · Ticket support","hero.title1":"Domains, hosting, SSL —","hero.title2":"explained before you pay",
         "buy.label":"How to buy:","hero.buynote":"Click \"Scan to pay\", pick a product, pay by Alipay QR, then submit the order — provisioned within 10 minutes and emailed to you. You can also register in our store and pay with PayPal; WeChat Pay or bank transfer: contact support.",
-        "hero.sub":"Register a domain, launch hosting, set up business email and install SSL — transparent pricing, fast setup, email support whenever you need it.",
-        "hero.searchph":"Search your perfect domain...","hero.searchbtn":"Search","hero.cta1":"See Plans","hero.cta2":"Contact Sales","hero.tag1":"24/7 support","hero.tag2":"Encrypted checkout","hero.tag3":"Fast setup",
-        "badge.domains":"Domains Managed","badge.uptime":"Uptime","badge.customers":"Happy Customers","badge.support":"Support",
+        "hero.sub":"An independent one-person technical service. We help you choose, buy and configure it. Prices include a service fee, you get a quote before paying, and all support runs through tickets.",
+        "hero.searchph":"Search your perfect domain...","hero.searchbtn":"Search","hero.cta1":"See Plans","hero.cta2":"Contact Sales","hero.tag1":"No phone number collected","hero.tag2":"Ticket support only","hero.tag3":"Fee shown in price",
+        "badge.domains":"Upstream","badge.uptime":"Quote first","badge.customers":"Tickets","badge.support":"Privacy",
         "cat.domains":"Domains","cat.hosting":"Hosting","cat.email":"Email","cat.ssl":"SSL","cat.builder":"Website Builder",
         "cat.domainsd":"Popular TLDs on sale","cat.hostingd":"Shared & cloud VPS","cat.emaild":"On your own domain","cat.ssld":"Trusted encryption","cat.builderd":"Drag-and-drop sites",
         "prod.title":"Popular Products","prod.sub":"Pick a service, compare what's included, then choose a plan.",
@@ -16,13 +16,13 @@ var I18N = {
         "prod.recommend":"Recommended",
         "deal.title":"Annual hosting plan: save 30%","deal.sub":"Valid on annual cloud hosting plans; single-domain SSL included with every website order.","deal.expiry":"Use at checkout · until Dec 31",
         "coupon.title":"Coupons for your first order","coupon.sub":"Apply the code at checkout to redeem the offer.",
-        "trust.title":"Why choose us","trust.sub":"Straightforward service, honest pricing.",
-        "stats.domains":"Domains Managed","stats.customers":"Happy Customers","stats.uptime":"Uptime","stats.support":"Support",
+        "trust.title":"What we actually promise","trust.sub":"No invented numbers, no fake reviews — just what we will do.",
+        "stats.domains":"Upstream reseller ID","stats.customers":"Starts after payment","stats.uptime":"Ticket reply SLA","stats.support":"Phone numbers published",
         "f.net":"Reliable Network","f.netd":"High availability and stable connectivity.","f.sec":"Secure & Protected","f.secd":"SSL and account protection included by default.",
         "f.ai":"AI Assistant","f.aid":"Instant answers whenever you need help.","f.sup":"24/7 Support","f.supd":"Reach our team through email or chat.",
         "testi.title":"What our customers say","testi.sub":"Real feedback from individuals and businesses online.","trust.line":"Trusted by teams across",
         "faq.title":"Frequently asked questions","faq.sub":"Quick answers to common questions.",
-        "guard.title":"Why you're covered","guard.sub":"Reliable after-sales protection behind every service.",
+        "guard.title":"售后怎么做","guard.sub":"每一条都能在站内找到对应条款，不是口号。",
         "g1.t":"24/7 Support","g1.d":"Reach our team anytime you need help.",
         "g2.t":"Scheduled Backups","g2.d":"Regular data backups keep your work safe.",
         "g3.t":"Fast Response","g3.d":"Issues are picked up and resolved quickly.",
@@ -42,20 +42,20 @@ var I18N = {
         "login.sideTitle":"Welcome to Yunxi Internet","login.sideSub":"Manage your domains, hosting, email and orders in one account.","login.s1":"One account for all services","login.s2":"Order status and invoices online","login.s3":"Priority support by email",
         "login.remember":"Remember me","login.forgot":"Forgot password?",
         "rs.title":"Sub-reseller login","rs.sub":"Use the reseller ID and password issued by HQ to manage pricing, customers and orders.","rs.acc":"Reseller ID / Login","rs.pass":"Password","rs.submit":"Open reseller panel","rs.need":"Enter your reseller ID and password.","rs.going":"Opening the official reseller panel — sign in there with the same account. Your reseller ID has been copied.","rs.note":"Not a reseller yet?","rs.apply":"Apply by ticket",
-        "chat.name":"Yunxi AI Assistant","chat.online":"Online · typically replies instantly","chat.ph":"Type your message...",
-        "chat.welcome":"Hi there! 👋 I'm the Yunxi AI assistant. How can I help you today?",
+        "chat.name":"快捷入口（非人工客服）","chat.online":"自助跳转 · 人工请走工单","chat.ph":"Type your message...",
+        "chat.welcome":"这里只是入口列表，不接留言。需要人工请在「提交工单」里写，1 个工作日内回复。",
         "chat.quick1":"Check a domain","chat.quick2":"Pricing & plans","chat.quick3":"Contact human support",
-        "chat.rep.domain":"You can enter a name in the search box above to check availability. For help with a specific TLD, tell me the extension.",
-        "chat.rep.price":"Hosting starts from ¥39/month, shared email from ¥18/month, and single-domain SSL is free. Full plans are listed under Products.",
+        "chat.rep.domain":"Type the name in the search box at the top. For a specific extension, open Products.",
+        "chat.rep.price":"All prices are on the Products page; the service fee is explained on the About page.",
         "chat.rep.human":"Thanks, our team will reply soon via the message you left.","chat.rep.default":"Got your message. Our team will follow up shortly."
       },
       zh:{
         "nav.domains":"域名","nav.hosting":"主机","nav.email":"邮箱","nav.ssl":"SSL","nav.deals":"优惠","nav.login":"登录","nav.signup":"注册",
-        "hero.eyebrow":"☁️ 域名 · 主机 · 网络服务","hero.title1":"一个平台，","hero.title2":"搞定全部上线",
+        "hero.eyebrow":"技术服务 · 代选代购 · 只走工单","hero.title1":"域名、主机、SSL，","hero.title2":"先说清楚再付钱",
         "buy.label":"怎么买：","hero.buynote":"点「扫码下单」选好产品 → 支付宝扫码付款 → 提交订单信息 → 10 分钟内开通，开通信息发你邮箱。也可进官方商城注册账号用 PayPal 付款；需要微信或对公转账联系客服。",
-        "hero.sub":"注册域名、开通主机、配置企业邮箱与 SSL，价格透明、开通快，邮件随时联系客服。",
-        "hero.searchph":"搜索您心仪的域名...","hero.searchbtn":"搜索","hero.cta1":"查看方案","hero.cta2":"联系销售","hero.tag1":"7×24 在线客服","hero.tag2":"交易加密保护","hero.tag3":"快速开通",
-        "badge.domains":"管理域名","badge.uptime":"在线率","badge.customers":"满意客户","badge.support":"全天支持",
+        "hero.sub":"本站是个人独立技术服务站：帮你选、帮你买、帮你配好。价格里已含服务费，先报价再付款，出问题提交工单就行。",
+        "hero.searchph":"输入想注册的域名，例如 myname.com","hero.searchbtn":"查能不能注册","hero.cta1":"看产品与价格","hero.cta2":"直接提问","hero.tag1":"不收手机号","hero.tag2":"只走工单","hero.tag3":"服务费明写",
+        "badge.domains":"上游直连","badge.uptime":"先报价","badge.customers":"工单制","badge.support":"隐私优先",
         "cat.domains":"域名","cat.hosting":"主机","cat.email":"邮箱","cat.ssl":"SSL 证书","cat.builder":"建站工具",
         "cat.domainsd":"常用后缀特惠","cat.hostingd":"共享主机与云服务器","cat.emaild":"绑定自有域名","cat.ssld":"可信加密","cat.builderd":"拖拽式建站",
         "prod.title":"热销产品","prod.sub":"先选服务，看清包含内容，再挑方案。",
@@ -66,13 +66,13 @@ var I18N = {
         "prod.recommend":"推荐",
         "deal.title":"年付主机立享 7 折","deal.sub":"适用于年付云主机方案；每个建站订单均赠单域名 SSL 证书。","deal.expiry":"结算时使用 · 截止 12 月 31 日",
         "coupon.title":"首单可用优惠券","coupon.sub":"结算时输入优惠码即可抵扣。",
-        "trust.title":"商家为什么选我们","trust.sub":"服务实在，价格透明。",
-        "stats.domains":"管理域名","stats.customers":"满意客户","stats.uptime":"在线率","stats.support":"支持",
+        "trust.title":"我们实际能做到什么","trust.sub":"不编数据、不刷好评，只写做得到的事。",
+        "stats.domains":"上游代理编号","stats.customers":"到账后开始办理","stats.uptime":"工单回复时限","stats.support":"页面公开手机号",
         "f.net":"稳定网络","f.netd":"高可用连接，服务稳定在线。","f.sec":"安全防护","f.secd":"默认提供 SSL 与账户安全保护。",
         "f.ai":"智能 AI 助手","f.aid":"随时为您提供即时解答。","f.sup":"全天支持","f.supd":"可通过邮件或在线客服联系我们。",
-        "testi.title":"客户怎么评价","testi.sub":"来自个人与企业用户的真实反馈。","trust.line":"服务覆盖以下行业",
+        "testi.title":"客户怎么评价","testi.sub":"来自个人与企业用户的真实反馈。","trust.line":"常见使用场景",
         "faq.title":"常见问题","faq.sub":"常见疑问，快速解答。",
-        "guard.title":"售后保障","guard.sub":"每项服务背后都有可靠的售后支持。",
+        "guard.title":"售后怎么做","guard.sub":"每一条都能在站内找到对应条款，不是口号。",
         "g1.t":"7×24 支持","g1.d":"任何时候需要帮助都能联系到我们。",
         "g2.t":"定期备份","g2.d":"数据定期备份，保障成果安全。",
         "g3.t":"快速响应","g3.d":"问题及时受理并尽快处理。",
@@ -92,11 +92,11 @@ var I18N = {
         "login.sideTitle":"欢迎使用云喜互联","login.sideSub":"一个账号，集中管理域名、主机、邮箱与订单。","login.s1":"一个账号管理全部服务","login.s2":"订单状态与发票在线可查","login.s3":"邮件优先支持",
         "login.remember":"记住我","login.forgot":"忘记密码？",
         "rs.title":"下级代理商登录","rs.sub":"用总部为你开通的代理编号与密码，进入代理商后台管理价格、客户与订单。","rs.acc":"代理编号 / 登录名","rs.pass":"密码","rs.submit":"进入代理后台","rs.need":"请填写代理编号和密码。","rs.going":"已新窗口打开官方代理后台，请用同一账号登录；代理编号已复制。","rs.note":"还没有代理资格？","rs.apply":"提交工单申请下级代理",
-        "chat.name":"云喜 AI 助手","chat.online":"在线 · 通常即时回复","chat.ph":"请输入消息...",
-        "chat.welcome":"您好！👋 我是云喜 AI 助手，请问需要什么帮助？",
+        "chat.name":"快捷入口（非人工客服）","chat.online":"自助跳转 · 人工请走工单","chat.ph":"请输入消息...",
+        "chat.welcome":"这里只是入口列表，不接留言。需要人工请在「提交工单」里写，1 个工作日内回复。",
         "chat.quick1":"查询域名","chat.quick2":"价格方案","chat.quick3":"联系人工客服",
-        "chat.rep.domain":"您可以在上方搜索框输入名称查询是否可用；如需特定后缀，告诉我即可。",
-        "chat.rep.price":"主机 ¥39/月起，企业邮箱 ¥18/月起，单域名 SSL 免费，完整方案见产品区。",
+        "chat.rep.domain":"在上方搜索框输入名称即可查是否可注册；要看某个后缀的价格，去「全部产品」页。",
+        "chat.rep.price":"价格都在「全部产品」页，服务费怎么算写在「关于与服务费」页。",
         "chat.rep.human":"已收到，我们会尽快通过您留下的联系方式回复。","chat.rep.default":"已收到您的消息，客服将稍后跟进。"
       }
     };
@@ -189,7 +189,7 @@ var I18N = {
       {q:{en:"How do I check if a domain is available?",zh:"怎么查询域名是否可用？"}, a:{en:"Type a name in the search box on the home page; we will show available extensions and prices.",zh:"在首页搜索框输入名称，即可查看可用后缀与价格。"}},
       {q:{en:"Can I transfer my existing domain here?",zh:"已有的域名可以转入吗？"}, a:{en:"Yes, one-click transfer is supported for most registrars; DNS management is included.",zh:"可以，支持多数平台一键转入，并含 DNS 解析管理。"}},
       {q:{en:"Is the SSL certificate really free?",zh:"SSL 证书真的免费吗？"}, a:{en:"Single-domain SSL is free with web orders; wildcard and advanced options are paid plans.",zh:"单域名证书随建站订单免费；通配符及高级证书为付费方案。"}},
-      {q:{en:"How do I get support?",zh:"遇到问题如何联系客服？"}, a:{en:"Use the online AI assistant for instant answers, or leave a message and we follow up shortly.",zh:"可先用在线 AI 助手即时咨询，或留下留言，我们会尽快跟进。"}}
+      {q:{en:"How do I get support?",zh:"遇到问题如何联系客服？"}, a:{en:"Open a ticket on the Tickets page. You get a YX number and a reply within one business day.",zh:"在「提交工单」页提交即可，会拿到 YX 开头的编号，1 个工作日内回复。"}}
     ];
 
     var lang="zh";
@@ -254,7 +254,7 @@ var I18N = {
       });
     }
     function renderTestimonials(){
-      var box=document.getElementById("testiGrid"); box.innerHTML="";
+      var box=document.getElementById("testiGrid"); if(!box) return; box.innerHTML="";
       TESTIMONIALS.forEach(function(x){
         var el=document.createElement("div"); el.className="t-card";
         el.innerHTML='<div class="stars">★★★★★</div><p class="t-text">'+x.text[lang]+'</p><div class="t-who"><div class="t-avatar">'+x.avatar+'</div><div><b>'+x.name[lang]+'</b><span>'+x.role[lang]+'</span></div></div>';
@@ -452,15 +452,18 @@ var I18N = {
     var chatStarted=false;
     function toggleChat(){var p=document.getElementById("chatPanel");p.classList.toggle("open");if(!chatStarted){addMsg("bot",t("chat.welcome"));chatStarted=true;}}
     function addMsg(who,text){var b=document.getElementById("chatBody");var m=document.createElement("div");m.className="msg "+who;m.textContent=text;b.appendChild(m);b.scrollTop=b.scrollHeight;}
-    function renderChips(){var box=document.getElementById("chatChips");box.innerHTML="";[["chat.quick1","domain"],["chat.quick2","price"],["chat.quick3","human"]].forEach(function(q){var c=document.createElement("button");c.className="chip";c.textContent=t(q[0]);c.onclick=function(){handleQuery(q[1]);};box.appendChild(c);});}
-    function botReply(k){var map={domain:"chat.rep.domain",price:"chat.rep.price",human:"chat.rep.human"};return t(map[k]||"chat.rep.default");}
+    function renderChips(){var box=document.getElementById("chatChips");if(!box)return;box.innerHTML="";
+      [["查产品与价格","products.html"],["服务费怎么算","about.html"],["政策与法规","policies.html"],["提交工单","tickets.html"]].forEach(function(q){
+        var a=document.createElement("a");a.className="chip";a.href=q[1];a.textContent=q[0];a.style.textDecoration="none";box.appendChild(a);
+      });
+    }
     function handleQuery(key){
       var input=document.getElementById("chatInput");
       if(key==="domain"||key==="price"||key==="human"){addMsg("me",t("chat."+key));setTimeout(function(){addMsg("bot",botReply(key));},500);}
       else{addMsg("me",input.value);var v=input.value.toLowerCase();var k2=(v.indexOf("domain")>=0||v.indexOf("域名")>=0)?"domain":(v.indexOf("price")>=0||v.indexOf("价格")>=0?"price":(v.indexOf("human")>=0||v.indexOf("人工")>=0?"human":"default"));setTimeout(function(){addMsg("bot",botReply(k2));},500);}
       input.value="";
     }
-    function sendChat(){var i=document.getElementById("chatInput");if(i.value.trim())handleQuery("free");}
+    function sendChat(){location.href="tickets.html";}
     document.getElementById("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendChat();});
     var heroSearch=document.getElementById("heroSearch");
     if(heroSearch){heroSearch.addEventListener("keydown",function(e){if(e.key==="Enter")searchDomain();});}
