@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>代理商中心 | 云喜互联</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .ahead{padding:38px 0 4px;text-align:center}
+  .ahead h1{font-size:30px;color:var(--primary-dark)}
+  .ahead p{color:var(--muted);margin-top:8px;font-size:14.5px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--shadow);padding:26px 28px;margin:20px 0}
+  .tabs{display:flex;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:20px;max-width:340px}
+  .tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:10px;font-size:14px;color:var(--muted);cursor:pointer;font-family:inherit}
+  .tabs button.active{background:#fff;color:var(--primary-dark);font-weight:600;box-shadow:var(--shadow)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13.4px;color:var(--ink);font-weight:600;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff;outline:none}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .submit{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:#fff;border:0;padding:12px 26px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  .submit[disabled]{opacity:.6;cursor:default}
+  .note{font-size:12.8px;color:var(--muted);margin-top:12px;line-height:1.9}
+  .hint{font-size:13px;margin-top:10px;line-height:1.8}
+  .okbox{display:none;margin-top:16px;padding:16px 18px;border-radius:14px;font-size:14px;line-height:1.9;background:#ecf9f1;border:1px solid #bfe8cf;color:#1f7a45}
+  .okbox.show{display:block}
+  .okbox.bad{background:#fdf0ef;border-color:#f3c9c5;color:#a3352b}
+  .honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .cols .panel{margin:0}
+  .panel h2{font-size:18px;color:var(--primary-dark);margin-bottom:10px}
+  .panel p{font-size:14.2px;color:var(--muted);line-height:1.95;margin-bottom:10px}
+  .panel ul{margin:6px 0 12px 20px;font-size:14px;color:var(--muted);line-height:2}
+  .panel .kv{display:grid;grid-template-columns:110px 1fr;gap:9px 16px;font-size:14px;color:var(--muted)}
+  .panel .kv div:nth-child(odd){color:var(--ink);font-weight:600}
+  .foot{padding:26px 0 60px;text-align:center;font-size:12.6px;color:var(--muted);line-height:2}
+  @media(max-width:860px){
+    .ahead h1{font-size:24px}
+    .panel{padding:18px}
+    .row2,.cols{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="云喜互联">
+      <span class="name">云喜互联<small>YUNXI Internet</small></span>
+    </a>
+    <nav class="menu">
+      <a href="products.html">全部产品</a>
+      <a href="about.html">关于与服务费</a>
+      <a href="payments.html">付款方式</a>
+      <a href="tickets.html">提交工单</a>
+      <a href="agency.html">代理商中心</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn-ghost-sm" href="pay.html" style="text-decoration:none;display:inline-flex;align-items:center">扫码下单</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="ahead">
+    <h1>代理商中心</h1>
+    <p>已开通的下级代理在这里登录；还没有代理资格，在这里提交申请</p>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <div class="tabs">
+        <button id="tabLogin" class="active" onclick="switchTab('login')">代理登录</button>
+        <button id="tabReg" onclick="switchTab('reg')">申请开通</button>
+      </div>
+
+      <!-- 登录 -->
+      <form id="formLogin" onsubmit="return doLogin(event)">
+        <div class="field">
+          <label for="acc">代理编号 / 登录名</label>
+          <input id="acc" autocomplete="username" placeholder="例如 490791-01" required>
+        </div>
+        <div class="field">
+          <label for="pwd">密码</label>
+          <input id="pwd" type="password" autocomplete="current-password" placeholder="总部下发的密码" required>
+        </div>
+        <button class="submit" type="submit">进入代理后台</button>
+        <div class="hint" id="loginHint"></div>
+        <div class="note">
+          代理账号体系由上游服务商统一管理。点「进入代理后台」会在新窗口打开官方后台，用同一套账号密码登录，可管理自己的客户、订单与售价。
+        </div>
+      </form>
+
+      <!-- 申请 -->
+      <form id="formReg" style="display:none" onsubmit="return doApply(event)">
+        <div class="row2">
+          <div class="field">
+            <label for="rName">称呼 / 公司名</label>
+            <input id="rName" maxlength="40" placeholder="例如：张先生 / 某某科技" required>
+          </div>
+          <div class="field">
+            <label for="rWay">联系方式（微信/手机/邮箱）</label>
+            <input id="rWay" maxlength="60" placeholder="只用于本次审核联系" required>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="rCity">所在地区</label>
+            <input id="rCity" maxlength="30" placeholder="例如：浙江温州">
+          </div>
+          <div class="field">
+            <label for="rScale">预计月销量</label>
+            <select id="rScale">
+              <option>刚开始，先做几单</option>
+              <option>每月 10 单以内</option>
+              <option>每月 10–50 单</option>
+              <option>每月 50 单以上</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rPlan">主要想做</label>
+          <select id="rPlan">
+            <option>域名代注册 / 转入</option>
+            <option>虚拟主机 / VPS</option>
+            <option>SSL 证书</option>
+            <option>企业邮箱</option>
+            <option>建站与运维</option>
+            <option>全品类都做</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rNote">补充说明（可选）</label>
+          <textarea id="rNote" maxlength="600" rows="3" placeholder="现有客户群、渠道、需要的折扣档位等"></textarea>
+        </div>
+        <div class="honeypot"><label>Website<input id="rTrap" tabindex="-1"></label></div>
+        <button class="submit" id="regBtn" type="submit">提交代理申请</button>
+        <div class="note">
+          提交后进入人工审核，一般 1 个工作日内答复。审核通过会给你代理编号、初始密码与专属价格表；本站不预收代理费，也不需要先付款。
+        </div>
+      </form>
+
+      <div class="okbox" id="okBox"></div>
+    </div>
+
+    <div class="panel">
+      <h2>代理能拿到什么</h2>
+      <ul>
+        <li>成本价 + 自主定价，差价归你</li>
+        <li>域名、主机、VPS、SSL、邮箱、建站全品类</li>
+        <li>独立代理后台，客户与订单自己管</li>
+        <li>技术支持走工单，配置问题我们兜</li>
+      </ul>
+      <h2 style="margin-top:18px">合作方式</h2>
+      <div class="kv">
+        <div>门槛</div><div>无代理费，无最低充值</div>
+        <div>结算</div><div>按单结算，先付后开</div>
+        <div>价格</div><div>成本 + 服务费，代理价另发</div>
+        <div>支持</div><div>工单响应，1 个工作日内</div>
+      </div>
+      <div class="note">
+        下级代理以自己的名义对外服务，独立承担对客户的责任；上游资源的权属与合同仍归服务商，我们提供代购与配置支持。
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    云喜互联 · 个人独立技术服务 · 本站为技术服务站点，不销售域名与服务器资源<br>
+    <a href="about.html" style="color:var(--primary-dark)">关于我们与服务费</a> ·
+    <a href="privacy.html" style="color:var(--primary-dark)">隐私说明</a> ·
+    <a href="terms.html" style="color:var(--primary-dark)">服务条款</a>
+  </div>
+</main>
+
+<script>
+function switchTab(which){
+  const login = which === "login";
+  document.getElementById("tabLogin").classList.toggle("active", login);
+  document.getElementById("tabReg").classList.toggle("active", !login);
+  document.getElementById("formLogin").style.display = login ? "" : "none";
+  document.getElementById("formReg").style.display = login ? "none" : "";
+  const box = document.getElementById("okBox");
+  box.className = "okbox";
+  box.textContent = "";
+}
+
+function say(msg, bad){
+  const box = document.getElementById("okBox");
+  box.textContent = msg;
+  box.className = "okbox show" + (bad ? " bad" : "");
+}
+
+function doLogin(e){
+  e.preventDefault();
+  const acc = document.getElementById("acc").value.trim();
+  const pwd = document.getElementById("pwd").value;
+  if(!acc || !pwd){
+    say("请填写代理编号和密码。", true);
+    return false;
+  }
+  try { navigator.clipboard.writeText(acc); } catch(err) {}
+  window.open("https://cnlogin.resellerclub.com/servlet/AuthServlet", "_blank", "noopener");
+  say("已在新窗口打开官方代理后台，请用同一账号密码登录；代理编号已复制到剪贴板。");
+  return false;
+}
+
+async function doApply(e){
+  e.preventDefault();
+  const name = document.getElementById("rName").value.trim();
+  const way = document.getElementById("rWay").value.trim();
+  if(!name || way.length < 3){
+    say("请把称呼和联系方式填完整。", true);
+    return false;
+  }
+  const detail = [
+    "【代理申请】",
+    "称呼/公司：" + name,
+    "联系方式：" + way,
+    "所在地区：" + (document.getElementById("rCity").value.trim() || "未填"),
+    "预计月销量：" + document.getElementById("rScale").value,
+    "主要方向：" + document.getElementById("rPlan").value,
+    "补充说明：" + (document.getElementById("rNote").value.trim() || "无")
+  ].join("\n");
+
+  const btn = document.getElementById("regBtn");
+  btn.disabled = true;
+  const label = btn.textContent;
+  btn.textContent = "提交中…";
+  try{
+    const r = await fetch("/api/ticket.js", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: name, way: way, topic: "代理申请", detail: detail,
+        website: document.getElementById("rTrap").value, page: location.href
+      })
+    });
+    const j = await r.json().catch(function(){ return {}; });
+    if(r.ok && j.ok){
+      say("申请已提交，工单号 " + (j.no || "") + "。审核结果会通过你留下的联系方式回复。");
+      document.getElementById("formReg").reset();
+    }else{
+      say(j.error || "提交失败，请稍后再试。", true);
+    }
+  }catch(err){
+    say("网络异常，提交失败，请稍后再试。", true);
+  }finally{
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+  return false;
+}
+</script>
+</body>
+</html>
