@@ -494,6 +494,16 @@ var I18N = {
       POPULAR.forEach(function(k){ if(map[k]) cards.push({ext:k, price:money(map[k].y1)}); });
       if(cards.length>=3){ TLDS=cards; renderTlds(); }
 
+      // 顶部滚动条价格同步
+      if(window.MARQUEE){
+        var mc=map[".com"], mh=null, me=(d.email&&d.email[0])?d.email[0].price:null;
+        if(d.hosting&&d.hosting.length){ d.hosting.forEach(function(h){ if(h.price&&(mh===null||h.price<mh)) mh=h.price; }); }
+        MARQUEE[0].text={en:".com domains from "+money(mc?mc.y1:null),zh:".com 域名 "+money(mc?mc.y1:null)+" 起"};
+        if(mh) MARQUEE[1].text={en:"Shared hosting from "+money(mh)+" / month",zh:"共享主机 "+money(mh)+"/月起"};
+        if(me) MARQUEE[2].text={en:"Business email from "+money(me)+" / month",zh:"企业邮箱 "+money(me)+"/月起"};
+        renderMarquee();
+      }
+
       // 产品卡价格同步
       if(window.PRODS && PRODS.length){
         var minHost=null, mapAll=map;
