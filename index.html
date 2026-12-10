@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云喜互联 | 域名、主机与网络服务</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="marquee"><div class="marquee-inner"><div class="marquee-track" id="marqueeTrack"></div></div></div>
+
+  <div class="topbar">
+    <div class="wrap">
+      <a href="mailto:tieniys@163.com">✉️ tieniys@163.com</a>
+      <div class="lang-switch">
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+        <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="javascript:showView('home')">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P5JCb3UbYo5rHWxEwp1crXRgnfb" alt="Yunxi Internet Logo">
+        <span class="name">云喜互联<small>YUNXI Internet</small></span>
+      </a>
+      <nav class="menu">
+        <a href="#products" data-i18n="nav.domains">Domains</a>
+        <a href="#products" data-i18n="nav.hosting">Hosting</a>
+        <a href="#products" data-i18n="nav.email">Email</a>
+        <a href="#products" data-i18n="nav.ssl">SSL</a>
+        <a href="#coupons" data-i18n="nav.deals">Deals</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-login" onclick="goRC(RC_LINKS.login)" data-i18n="nav.login">Login</button>
+        <button class="cart-btn" onclick="goRC(RC_LINKS.cart)" title="Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HOME VIEW ================= -->
+  <div data-view="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="hero.eyebrow">☁️ Domains, Hosting &amp; Web Services</span>
+          <h1><span data-i18n="hero.title1">One platform,</span> <span data-i18n="hero.title2">everything online</span></h1>
+          <p data-i18n="hero.sub">Register a domain, launch hosting, set up business email and install SSL — transparent pricing, fast setup, email support whenever you need it.</p>
+          <div class="search-box">
+            <input id="heroSearch" type="text" data-i18n-ph="hero.searchph" placeholder="Search your perfect domain...">
+            <button onclick="searchDomain()" data-i18n="hero.searchbtn">Search</button>
+          </div>
+          <div class="domain-result" id="domainResult" hidden></div>
+          <div class="hero-btns">
+            <button class="btn btn-solid" onclick="goRC(RC_LINKS.combo)" data-i18n="hero.cta1">See Plans</button>
+            <a class="btn btn-ghost" href="mailto:tieniys@163.com" data-i18n="hero.cta2">Contact Sales</a>
+          </div>
+          <div class="hero-tags">
+            <span data-i18n="hero.tag1"></span><span data-i18n="hero.tag2"></span><span data-i18n="hero.tag3"></span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-logo">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P5JCb3UbYo5rHWxEwp1crXRgnfb" alt="云喜互联 Logo">
+            <b>云喜互联</b>
+          </div>
+          <div class="hero-badges">
+            <div class="hbadge"><b>120,000+</b><span data-i18n="badge.domains">Domains Managed</span></div>
+            <div class="hbadge"><b>99.9%</b><span data-i18n="badge.uptime">Uptime</span></div>
+            <div class="hbadge"><b>38,000+</b><span data-i18n="badge.customers">Happy Customers</span></div>
+            <div class="hbadge"><b>24/7</b><span data-i18n="badge.support">Support</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="tld.title">Popular domain extensions</h2>
+        <p class="sec-sub" data-i18n="tld.sub">Transparent first-year pricing; renewal shown at checkout.</p>
+        <div class="tld-grid" id="tldGrid"></div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="prod.title">Popular Products</h2>
+        <p class="sec-sub" data-i18n="prod.sub">Pick a service, compare what's included, then choose a plan.</p>
+        <div class="prod-list" id="prodList"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="plan.title">Hosting plans &amp; pricing</h2>
+        <p class="sec-sub" data-i18n="plan.sub">Compare tiers and pick the one that fits your traffic.</p>
+        <div class="plan-grid" id="planGrid"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="steps.title">Get online in four steps</h2>
+        <p class="sec-sub" data-i18n="steps.sub">From a name to a live website, without technical hurdles.</p>
+        <div class="steps" id="stepsGrid"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="deal">
+          <div>
+            <h3 data-i18n="deal.title">Annual hosting plan: save 30%</h3>
+            <p data-i18n="deal.sub">Valid on annual cloud hosting plans; single-domain SSL included with every website order.</p>
+          </div>
+          <div class="code"><b>YUNXI30</b><span data-i18n="deal.expiry">Use at checkout · until Dec 31</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coupons" style="padding-top:0">
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="coupon.title">Coupons for your first order</h2>
+        <p class="sec-sub" data-i18n="coupon.sub">Apply the code at checkout to redeem the offer.</p>
+        <div class="coupon-grid" id="couponGrid"></div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="trust.title">Why choose us</h2>
+        <p class="sec-sub" data-i18n="trust.sub">Straightforward service, honest pricing.</p>
+        <div class="stats">
+          <div class="stat"><b class="count" data-target="120000">0</b><span data-i18n="stats.domains">Domains Managed</span></div>
+          <div class="stat"><b class="count" data-target="38000">0</b><span data-i18n="stats.customers">Happy Customers</span></div>
+          <div class="stat"><b class="count" data-target="99" data-suffix="%">0</b><span data-i18n="stats.uptime">Uptime</span></div>
+          <div class="stat"><b class="count" data-target="24" data-suffix="/7">0</b><span data-i18n="stats.support">Support</span></div>
+        </div>
+        <div class="grid-features">
+          <div class="feature"><div class="icon">📡</div><h3 data-i18n="f.net">Reliable Network</h3><p data-i18n="f.netd">High availability and stable connectivity.</p></div>
+          <div class="feature"><div class="icon">🛡️</div><h3 data-i18n="f.sec">Secure &amp; Protected</h3><p data-i18n="f.secd">SSL and account protection included by default.</p></div>
+          <div class="feature"><div class="icon">🤖</div><h3 data-i18n="f.ai">AI Assistant</h3><p data-i18n="f.aid">Instant answers whenever you need help.</p></div>
+          <div class="feature"><div class="icon">🎧</div><h3 data-i18n="f.sup">24/7 Support</h3><p data-i18n="f.supd">Reach our team through email or chat.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <p class="trust-line" data-i18n="trust.line">Trusted by teams across</p>
+        <div class="trust-row" id="trustRow"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="guard.title">Why you're covered</h2>
+        <p class="sec-sub" data-i18n="guard.sub">Reliable after-sales protection behind every service.</p>
+        <div class="guard-grid">
+          <div class="guard"><div class="g-icon">🛟</div><h3 data-i18n="g1.t">24/7 Support</h3><p data-i18n="g1.d">Reach our team anytime you need help.</p></div>
+          <div class="guard"><div class="g-icon">💾</div><h3 data-i18n="g2.t">Scheduled Backups</h3><p data-i18n="g2.d">Regular data backups keep your work safe.</p></div>
+          <div class="guard"><div class="g-icon">⚡</div><h3 data-i18n="g3.t">Fast Response</h3><p data-i18n="g3.d">Issues are picked up and resolved quickly.</p></div>
+          <div class="guard"><div class="g-icon">🔐</div><h3 data-i18n="g4.t">Secure &amp; Private</h3><p data-i18n="g4.d">Traffic encrypted and account protected.</p></div>
+          <div class="guard"><div class="g-icon">📜</div><h3 data-i18n="g5.t">Authorized Service</h3><p data-i18n="g5.d">Legitimate channel with clear terms.</p></div>
+          <div class="guard"><div class="g-icon">🔁</div><h3 data-i18n="g6.t">Flexible Refund</h3><p data-i18n="g6.d">Fair policy if something doesn't fit.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="testi.title">What our customers say</h2>
+        <p class="sec-sub" data-i18n="testi.sub">Real feedback from individuals and businesses online.</p>
+        <div class="testi-grid" id="testiGrid"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="faq.title">Frequently asked questions</h2>
+        <p class="sec-sub" data-i18n="faq.sub">Quick answers to common questions.</p>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="contact.title">Contact us</h2>
+        <p class="sec-sub" data-i18n="contact.sub">Leave a message or reach us directly.</p>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="ci-line"><span class="ic">✉️</span><span>tieniys@163.com</span></div>
+            <div class="ci-line"><span class="ic">📞</span><span>+86 13868712063</span></div>
+            <div class="ci-line"><span class="ic">🕐</span><span data-i18n="contact.hours">7×24 online support</span></div>
+          </div>
+          <form class="contact-form" onsubmit="return submitContact(event)">
+            <div class="field"><label data-i18n="contact.name">Name</label><input type="text" id="ctName"></div>
+            <div class="field"><label data-i18n="contact.email">Email</label><input type="text" id="ctEmail"></div>
+            <div class="field"><label data-i18n="contact.msg">Message</label><textarea id="ctMsg" rows="4"></textarea></div>
+            <button class="submit" type="submit" data-i18n="contact.send">Send message</button>
+            <div class="form-hint" id="ctHint"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= LOGIN VIEW ================= -->
+  <div class="login-view" id="viewLogin">
+    <div class="login-card">
+      <div class="login-side">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P5JCb3UbYo5rHWxEwp1crXRgnfb" alt="Yunxi Internet Logo">
+        <h2 data-i18n="login.sideTitle">Welcome to Yunxi Internet</h2>
+        <p data-i18n="login.sideSub">Manage your domains, hosting, email and orders in one account.</p>
+        <ul>
+          <li>✓ <span data-i18n="login.s1">One account for all services</span></li>
+          <li>✓ <span data-i18n="login.s2">Order status and invoices online</span></li>
+          <li>✓ <span data-i18n="login.s3">Priority support by email</span></li>
+        </ul>
+      </div>
+      <div class="login-form">
+        <div id="authForm">
+          <div class="auth-tabs">
+            <button id="tabLogin" class="active" onclick="switchAuth('login')" data-i18n="auth.login">Login</button>
+            <button id="tabReg" onclick="switchAuth('register')" data-i18n="auth.register">Register</button>
+          </div>
+          <div class="field" id="fieldName" style="display:none"><label data-i18n="auth.name">Name</label><input type="text" id="authName"></div>
+          <div class="field"><label data-i18n="auth.email">Email / Account</label><input type="text" id="authEmail"></div>
+          <div class="field"><label data-i18n="auth.pass">Password</label><input type="password" id="authPass"></div>
+          <div class="field" id="fieldPass2" style="display:none"><label data-i18n="auth.pass2">Confirm Password</label><input type="password" id="authPass2"></div>
+          <div class="row-between">
+            <label><input type="checkbox" data-i18n="login.remember"> <span data-i18n="login.remember">Remember me</span></label>
+            <a data-i18n="login.forgot">Forgot password?</a>
+          </div>
+          <button class="submit" onclick="submitAuth()" id="authSubmit" data-i18n="auth.submitLogin">Login</button>
+          <div class="form-hint" id="authHint"></div>
+        </div>
+        <div class="auth-ok" id="authOk" style="display:none">
+          <div class="ok-icon">✅</div>
+          <p id="authOkText"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer data-view="home">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P5JCb3UbYo5rHWxEwp1crXRgnfb" alt="Yunxi Internet Logo">
+          <p data-i18n="footer.about">Yunxi Internet provides domains, hosting, email and web services for individuals and businesses building a trustworthy online presence.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer.products">Products</h4>
+          <ul>
+            <li><a href="#products" data-i18n="nav.domains">Domains</a></li>
+            <li><a href="#products" data-i18n="nav.hosting">Hosting</a></li>
+            <li><a href="#coupons" data-i18n="nav.deals">Deals</a></li>
+            <li><a href="#products" data-i18n="nav.ssl">SSL</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.company">Company</h4>
+          <ul>
+            <li><a href="#footer" data-i18n="footer.aboutus">About Us</a></li>
+            <li><a href="#footer" data-i18n="footer.privacy">Privacy Policy</a></li>
+            <li><a href="#footer" data-i18n="footer.terms">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.contact">Contact</h4>
+          <ul>
+            <li><a href="mailto:tieniys@163.com">tieniys@163.com</a></li>
+            <li><span data-i18n="footer.support">Support Center</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">© 2026 Yunxi Internet. 云喜互联. <span data-i18n="footer.rights">All rights reserved.</span></div>
+    </div>
+  </footer>
+
+  <!-- cart drawer -->
+  <div class="mask" id="cartMask" onclick="closeCart()"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head"><h3 data-i18n="cart.title">Your Cart</h3><button class="drawer-close" onclick="closeCart()">×</button></div>
+    <div class="drawer-body" id="cartBody"><div class="cart-empty" data-i18n="cart.empty">Your cart is empty.</div></div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span data-i18n="cart.total">Total</span><span id="cartTotal">¥0</span></div>
+      <button class="checkout" onclick="goRC(RC_LINKS.cart)" data-i18n="cart.checkout">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="cursor-ring" id="cRing"></div>
+  <div class="cursor-dot" id="cDot"></div>
+
+  <audio id="bgAudio" loop preload="none" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZJLCbUe2uoB2KMxZujbcgsp2n1e"></audio>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Background music">🎵</button>
+
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-head">
+      <div class="row">
+        <div class="avatar">🤖</div>
+        <div><b data-i18n="chat.name">Yunxi AI Assistant</b><div class="status" data-i18n="chat.online">Online · typically replies instantly</div></div>
+      </div>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chips" id="chatChips"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" data-i18n-ph="chat.ph" placeholder="Type your message...">
+      <button onclick="sendChat()">➤</button>
+    </div>
+  </div>
+  <div class="chat-fab" id="chatFab" onclick="toggleChat()">💬</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
