@@ -28,8 +28,8 @@
     .qr-amount{font-size:30px;font-weight:800;color:var(--primary-dark);margin:6px 0}
     .qr-amount small{font-size:13px;font-weight:400;color:var(--muted);display:block;margin-top:2px}
     .order-no{font-size:12.5px;color:var(--muted);background:var(--bg2);border-radius:8px;padding:6px 10px;display:inline-block;margin-bottom:14px;letter-spacing:.4px}
-    .steps{text-align:left;font-size:13.5px;color:var(--muted);line-height:1.9;margin:14px 0 4px;padding-left:2px}
-    .steps b{color:var(--primary-dark)}
+    .pay-steps{display:block;text-align:left;font-size:13.5px;color:var(--muted);line-height:1.85;margin:14px 0 4px}
+    .pay-steps b{color:var(--primary-dark);margin-right:4px}
     .btn-main{width:100%;background:var(--grad);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15.5px;font-weight:600;cursor:pointer;margin-top:14px}
     .btn-main:hover{filter:brightness(.96)}
     .btn-ghost{width:100%;background:#fff;color:var(--primary-dark);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;cursor:pointer;margin-top:10px}
@@ -214,7 +214,7 @@
         <img src="alipay-qr.png" alt="支付宝收款码">
         <div class="order-no" id="orderNo">订单号 YX-000000</div>
         <div class="qr-amount" id="qrAmount">¥0.00<small>请按此金额付款</small></div>
-        <div class="steps">
+        <div class="pay-steps">
           <div><b>①</b> 左边选好产品，看到金额</div>
           <div><b>②</b> 打开支付宝扫上面的码，转账上面这个金额</div>
           <div><b>③</b> 付款备注里填订单号，然后点下面按钮提交</div>
