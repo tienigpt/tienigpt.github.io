@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>扫码下单 · 支付宝 | 云喜互联</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pay-wrap{max-width:1180px;margin:0 auto;padding:34px 24px 70px}
+    .pay-head h1{font-size:28px;color:var(--primary-dark);margin-bottom:8px}
+    .pay-head p{color:var(--muted);font-size:15px;max-width:760px}
+    .pay-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;margin-top:26px;align-items:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--shadow);padding:24px}
+    .card h2{font-size:18px;color:var(--primary-dark);margin-bottom:16px}
+    .field{margin-bottom:16px}
+    .field label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px}
+    .field input,.field select,.field textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;color:var(--ink);background:#fbfdfc;outline:none;font-family:inherit}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);background:#fff}
+    .row2{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+    .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+    .total{display:flex;align-items:baseline;justify-content:space-between;background:var(--primary-soft);border-radius:14px;padding:14px 16px;margin:6px 0 4px}
+    .total span{font-size:13.5px;color:var(--primary-dark)}
+    .total strong{font-size:26px;color:var(--primary-dark)}
+    .qr-card{text-align:center;position:sticky;top:96px}
+    .qr-card img{width:100%;max-width:250px;border-radius:12px;border:1px solid var(--line);display:block;margin:0 auto 12px}
+    .qr-amount{font-size:30px;font-weight:800;color:var(--primary-dark);margin:6px 0}
+    .qr-amount small{font-size:13px;font-weight:400;color:var(--muted);display:block;margin-top:2px}
+    .order-no{font-size:12.5px;color:var(--muted);background:var(--bg2);border-radius:8px;padding:6px 10px;display:inline-block;margin-bottom:14px;letter-spacing:.4px}
+    .steps{text-align:left;font-size:13.5px;color:var(--muted);line-height:1.9;margin:14px 0 4px;padding-left:2px}
+    .steps b{color:var(--primary-dark)}
+    .btn-main{width:100%;background:var(--grad);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15.5px;font-weight:600;cursor:pointer;margin-top:14px}
+    .btn-main:hover{filter:brightness(.96)}
+    .btn-ghost{width:100%;background:#fff;color:var(--primary-dark);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;cursor:pointer;margin-top:10px}
+    .tip{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.7}
+    .ok-box{display:none;background:#eef7f3;border:1px solid #cfe7dd;border-radius:12px;padding:14px;font-size:14px;color:var(--primary-dark);margin-top:14px;line-height:1.8}
+    .ok-box.show{display:block}
+    @media(max-width:820px){
+      .pay-grid{grid-template-columns:1fr}
+      .qr-card{position:static}
+      .row3{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="云喜互联 Logo">
+        <span class="name">云喜互联<small>YUNXI Internet</small></span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn-ghost-sm" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">返回首页</a>
+        <a class="btn-login" href="mailto:tieniys@163.com" style="text-decoration:none">联系客服</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pay-wrap">
+    <div class="pay-head">
+      <h1>扫码下单，付款后自动开通</h1>
+      <p>选好产品 → 生成订单号 → 支付宝扫码付款 → 提交订单信息。核对到账后立即开通，并把账号密码发到你填写的邮箱。</p>
+    </div>
+
+    <div class="pay-grid">
+      <!-- ============ 左：下单表单 ============ -->
+      <form class="card" id="orderForm" name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="order">
+        <p hidden><label>不要填写：<input name="bot-field"></label></p>
+        <h2>1. 选择你要买的服务</h2>
+
+        <div class="field">
+          <label>产品类型</label>
+          <select id="kind" name="product_type">
+            <option value="domain">域名注册 / 转入</option>
+            <option value="hosting">虚拟主机（共享主机）</option>
+            <option value="ssl">SSL 证书</option>
+            <option value="email">企业邮箱</option>
+            <option value="server">独立服务器</option>
+            <option value="other">其他 / 定制（人工报价）</option>
+          </select>
+        </div>
+
+        <!-- 域名 -->
+        <div data-block="domain">
+          <div class="field">
+            <label>要注册的域名</label>
+            <div class="row2">
+              <input id="domName" placeholder="例如 yunxi-2026（不用写后缀）">
+              <select id="domTld"></select>
+            </div>
+            <div class="hint" id="domPriceHint">价格来自代理商实时报价</div>
+          </div>
+          <div class="field">
+            <label>购买年限</label>
+            <select id="domYears">
+              <option value="y1">1 年</option>
+              <option value="y2">2 年</option>
+              <option value="y3">3 年</option>
+              <option value="y5">5 年</option>
+              <option value="y10">10 年</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 主机 -->
+        <div data-block="hosting" hidden>
+          <div class="field">
+            <label>主机方案</label>
+            <select id="hostPlan"></select>
+          </div>
+          <div class="field">
+            <label>购买周期</label>
+            <select id="hostTerm">
+              <option value="12">1 年（12 个月）</option>
+              <option value="24">2 年（24 个月）</option>
+              <option value="36">3 年（36 个月）</option>
+              <option value="6">6 个月</option>
+              <option value="3">3 个月</option>
+              <option value="1">1 个月</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>绑定域名（可后补）</label>
+            <input id="hostDomain" placeholder="例如 yunxi.com">
+          </div>
+        </div>
+
+        <!-- SSL -->
+        <div data-block="ssl" hidden>
+          <div class="field">
+            <label>证书类型</label>
+            <select id="sslType"></select>
+          </div>
+          <div class="field">
+            <label>年数</label>
+            <select id="sslYears"><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option></select>
+          </div>
+          <div class="field">
+            <label>要签发的域名</label>
+            <input id="sslDomain" placeholder="例如 www.yunxi.com">
+          </div>
+        </div>
+
+        <!-- 邮箱 -->
+        <div data-block="email" hidden>
+          <div class="field">
+            <label>邮箱账号数</label>
+            <input id="mailCount" type="number" min="1" value="5">
+          </div>
+          <div class="field">
+            <label>年数</label>
+            <select id="mailYears"><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option></select>
+          </div>
+          <div class="field">
+            <label>邮箱域名</label>
+            <input id="mailDomain" placeholder="例如 yunxi.com">
+          </div>
+        </div>
+
+        <!-- 服务器 -->
+        <div data-block="server" hidden>
+          <div class="field">
+            <label>租用月数</label>
+            <select id="srvMonths"><option value="1">1 个月</option><option value="3">3 个月</option><option value="6">6 个月</option><option value="12">12 个月</option></select>
+          </div>
+          <div class="field">
+            <label>配置需求</label>
+            <input id="srvSpec" placeholder="例如 4核8G / 香港机房（起价 ¥745.20/月，最终价以报价为准）">
+          </div>
+        </div>
+
+        <!-- 其他 -->
+        <div data-block="other" hidden>
+          <div class="field">
+            <label>应付金额（元）</label>
+            <input id="otherAmount" type="number" min="0" step="0.01" placeholder="客服报价后填写，例如 500">
+            <div class="hint">没报价就先不填，提交后我们联系你确认金额。</div>
+          </div>
+          <div class="field">
+            <label>需求说明</label>
+            <textarea id="otherNote" rows="2" placeholder="例如：企业官网建站 + 域名 + 证书一套"></textarea>
+          </div>
+        </div>
+
+        <div class="total">
+          <span>应付金额（含税，人民币）</span>
+          <strong id="totalAmount">¥0.00</strong>
+        </div>
+        <div class="hint" id="totalHint">价格为代理商实时价，续费以结算页为准。</div>
+
+        <h2 style="margin-top:24px">2. 留个联系方式（开通信息发这里）</h2>
+        <div class="field">
+          <label>邮箱 <span style="color:var(--promo)">*</span></label>
+          <input id="contactEmail" name="contact" type="email" required placeholder="用于接收开通通知与账号信息">
+        </div>
+        <div class="field">
+          <label>微信 / 手机（选填，方便催单）</label>
+          <input id="contactPhone" name="phone" placeholder="例如 138xxxx0000">
+        </div>
+        <div class="field">
+          <label>备注（选填）</label>
+          <textarea id="note" name="note" rows="2" placeholder="例如：要开香港机房 / 发票信息"></textarea>
+        </div>
+
+        <input type="hidden" id="fOrderNo" name="order_no">
+        <input type="hidden" id="fItem" name="item">
+        <input type="hidden" id="fAmount" name="amount">
+      </form>
+
+      <!-- ============ 右：收款码 ============ -->
+      <aside class="card qr-card">
+        <h2 style="text-align:center">支付宝扫码付款</h2>
+        <img src="alipay-qr.png" alt="支付宝收款码">
+        <div class="order-no" id="orderNo">订单号 YX-000000</div>
+        <div class="qr-amount" id="qrAmount">¥0.00<small>请按此金额付款</small></div>
+        <div class="steps">
+          <div><b>①</b> 左边选好产品，看到金额</div>
+          <div><b>②</b> 打开支付宝扫上面的码，转账上面这个金额</div>
+          <div><b>③</b> 付款备注里填订单号，然后点下面按钮提交</div>
+        </div>
+        <button class="btn-main" id="btnPayDone" type="button">我已付款，提交订单</button>
+        <button class="btn-ghost" id="btnCopy" type="button">复制订单信息</button>
+        <div class="ok-box" id="okBox"></div>
+        <div class="tip">到账后 10 分钟内开通（工作时间更快）。如需对公转账或开票，发邮件到 tieniys@163.com。</div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+  const FALLBACK = {
+    domains: [{tld:".com",y1:104.49,y2:208.98,y3:313.47,y5:522.45,y10:1044.9},{tld:".cn",y1:42.89,y2:85.78,y3:128.67,y5:214.45,y10:428.9},{tld:".net",y1:107.79,y2:215.58,y3:323.37,y5:538.95,y10:1077.9},{tld:".top",y1:36.29,y2:52.79,y3:89.08,y5:161.66,y10:343.11}],
+    hosting: [{name:"Essential",price:134.39},{name:"Advance",price:154.79},{name:"Pro",price:196.79},{name:"Ultimate",price:291.59}],
+    hosting_terms: {"1年":134.39,"2年":134.39,"3年":134.39,"6月":189.59,"3月":189.59,"1月":189.59},
+    ssl: [{name:"Standard SSL",price:144},{name:"Premium SSL",price:300},{name:"Wildcard SSL",price:396},{name:"EV SSL",price:1077.6}],
+    servers: [{name:"独立服务器（起价）",price:745.2}],
+    email: [{name:"企业邮箱 Lite",price:1.8}]
+  };
+
+  let DATA = null;
+  const POPULAR = [".com",".cn",".net",".org",".io",".shop",".xyz",".top"];
+
+  const $ = s => document.querySelector(s);
+  const money = n => "¥" + (Math.round(n*100)/100).toFixed(2);
+
+  function orderNo(){
+    const d = new Date();
+    const p = n => String(n).padStart(2,"0");
+    const rand = Math.floor(Math.random()*900 + 100);
+    return "YX" + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + "-" + rand;
+  }
+
+  async function load(){
+    try{
+      const r = await fetch("products.json", {cache:"no-store"});
+      if(r.ok) DATA = await r.json();
+    }catch(e){}
+    if(!DATA || !DATA.domains || !DATA.domains.length) DATA = FALLBACK;
+
+    // 域名后缀下拉：常用在前
+    const tlds = DATA.domains.filter(d=>d.y1).slice();
+    const pop = tlds.filter(d=>POPULAR.includes(d.tld)).sort((a,b)=>POPULAR.indexOf(a.tld)-POPULAR.indexOf(b.tld));
+    const rest = tlds.filter(d=>!POPULAR.includes(d.tld)).sort((a,b)=>a.tld.localeCompare(b.tld));
+    $("#domTld").innerHTML = [...pop,...rest].map(d=>`<option value="${d.tld}">${d.tld}　${money(d.y1)}/年</option>`).join("");
+
+    $("#hostPlan").innerHTML = (DATA.hosting||FALLBACK.hosting).map(h=>`<option value="${h.name}">${h.name}　${money(h.price)}/月</option>`).join("");
+    $("#sslType").innerHTML = (DATA.ssl||FALLBACK.ssl).map(s=>`<option value="${s.name}">${s.name}　${money(s.price)}/年</option>`).join("");
+
+    $("#orderNo").textContent = "订单号 " + orderNo();
+    recompute();
+  }
+
+  function tldRow(tld){
+    return (DATA.domains||[]).find(d=>d.tld===tld);
+  }
+
+  function currentItem(){
+    const kind = $("#kind").value;
+    if(kind==="domain"){
+      const tld = $("#domTld").value, years = $("#domYears").value, row = tldRow(tld)||{};
+      const name = ($("#domName").value||"").trim().replace(/^www\./,"");
+      const price = Number(row[years]||0);
+      const yr = years.replace("y","");
+      return {name:`域名注册 ${name?name+tld:tld} ${yr}年`, amount:price, unit:price};
+    }
+    if(kind==="hosting"){
+      const plan = $("#hostPlan").value, months = Number($("#hostTerm").value);
+      const p = (DATA.hosting||[]).find(h=>h.name===plan) || {price:0};
+      const mo = months>=12 ? (DATA.hosting_terms && DATA.hosting_terms["1年"]) || p.price : Number((DATA.hosting_terms||{})[months===1?"1月":months===3?"3月":"6月"] || p.price);
+      return {name:`虚拟主机 ${plan} ${months}个月`, amount:mo*months, unit:mo};
+    }
+    if(kind==="ssl"){
+      const t = $("#sslType").value, y = Number($("#sslYears").value);
+      const p = (DATA.ssl||[]).find(s=>s.name===t) || {price:0};
+      return {name:`${t} ${y}年`, amount:p.price*y, unit:p.price};
+    }
+    if(kind==="email"){
+      const c = Math.max(1, Number($("#mailCount").value||1)), y = Number($("#mailYears").value);
+      const p = ((DATA.email||FALLBACK.email)[0]||{price:1.8}).price;
+      return {name:`企业邮箱 ${c}账号 ${y}年`, amount:p*c*12*y, unit:p};
+    }
+    if(kind==="server"){
+      const m = Number($("#srvMonths").value);
+      const p = ((DATA.servers||FALLBACK.servers)[0]||{price:745.2}).price;
+      return {name:`独立服务器 ${m}个月（起价）`, amount:p*m, unit:p};
+    }
+    const a = Number($("#otherAmount").value||0);
+    return {name:"其他 / 定制服务", amount:a, unit:a};
+  }
+
+  function recompute(){
+    const it = currentItem();
+    $("#totalAmount").textContent = money(it.amount);
+    $("#qrAmount").innerHTML = money(it.amount) + "<small>请按此金额付款</small>";
+    $("#fItem").value = it.name;
+    $("#fAmount").value = (Math.round(it.amount*100)/100).toFixed(2);
+    if($("#kind").value==="domain"){
+      const tld=$("#domTld").value, row=tldRow(tld)||{};
+      $("#domPriceHint").textContent = `${tld} 每年 ${money(row.y1||0)}，${$("#domYears").selectedOptions[0].textContent}合计 ${money(it.amount)}`;
+    }
+    return it;
+  }
+
+  $("#kind").addEventListener("change", e=>{
+    document.querySelectorAll("[data-block]").forEach(b=>{
+      b.hidden = b.dataset.block !== e.target.value;
+    });
+    recompute();
+  });
+
+  ["domName","domTld","domYears","hostPlan","hostTerm","hostDomain","sslType","sslYears","sslDomain","mailCount","mailYears","mailDomain","srvMonths","srvSpec","otherAmount","otherNote"]
+    .forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener("input", recompute), el.addEventListener("change", recompute); });
+
+  $("#btnCopy").addEventListener("click", async ()=>{
+    const it = recompute();
+    const txt = [
+      "订单号：" + $("#orderNo").textContent.replace("订单号 ",""),
+      "产品：" + it.name,
+      "金额：" + money(it.amount),
+      "邮箱：" + ($("#contactEmail").value||"(待填)"),
+      "微信/手机：" + ($("#contactPhone").value||"(待填)"),
+      "备注：" + ($("#note").value||"无")
+    ].join("\n");
+    try{ await navigator.clipboard.writeText(txt); $("#btnCopy").textContent="已复制，去发给客服"; }
+    catch(e){ $("#okBox").className="ok-box show"; $("#okBox").textContent = txt; }
+  });
+
+  $("#btnPayDone").addEventListener("click", async ()=>{
+    const it = recompute();
+    if(it.amount<=0){ alert("请先选择产品，或填写应付金额"); return; }
+    const email = ($("#contactEmail").value||"").trim();
+    if(!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ alert("请填写一个能收到开通信息的邮箱"); $("#contactEmail").focus(); return; }
+
+    $("#fOrderNo").value = $("#orderNo").textContent.replace("订单号 ","");
+    const body = new URLSearchParams(new FormData($("#orderForm")));
+    body.set("contact", email);
+    body.set("note", ($("#note").value||"") + " | 微信/手机:" + ($("#contactPhone").value||"-"));
+
+    try{
+      await fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:body.toString()});
+      $("#okBox").className = "ok-box show";
+      $("#okBox").innerHTML = `订单已收到：<b>${$("#fOrderNo").value}</b>，金额 <b>${money(it.amount)}</b>。<br>我们核对到账后 10 分钟内开通，开通信息发到 ${email}。`;
+      $("#btnPayDone").textContent = "已提交 ✓";
+      $("#btnPayDone").disabled = true;
+    }catch(e){
+      $("#okBox").className = "ok-box show";
+      $("#okBox").innerHTML = `提交没成功，请点「复制订单信息」发给客服，或邮件到 tieniys@163.com。订单号：<b>${$("#fOrderNo").value}</b>`;
+    }
+  });
+
+  load();
+  </script>
+</body>
+</html>
