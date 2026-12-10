@@ -1,0 +1,35 @@
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: netlify-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build site zip
+        run: |
+          mkdir -p out
+          for f in index.html style.css app.js logo.png favicon.png favicon.ico apple-touch-icon.png bgm.mp3; do
+            if [ -f "$f" ]; then cp "$f" out/; fi
+          done
+          cd out && zip -q -r ../site.zip . && cd ..
+          ls -lh site.zip
+
+      - name: Upload to Netlify
+        run: |
+          resp=$(curl -s -X POST \
+            -H "Authorization: Bearer ${{ secrets.NETLIFY_AUTH_TOKEN }}" \
+            -H "Content-Type: application/zip" \
+            --data-binary @site.zip \
+            "https://api.netlify.com/api/v1/sites/${{ secrets.NETLIFY_SITE_ID }}/deploys")
+          echo "$resp" | head -c 600
+          echo "$resp" | grep -q '"state"' || { echo "部署请求失败"; exit 1; }
