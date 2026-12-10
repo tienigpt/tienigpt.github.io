@@ -165,9 +165,9 @@ var I18N = {
     ];
 
     var COUPONS = [
-      {code:"YUNXI30", off:"30%", offLabel:{en:"OFF",zh:"折扣"}, title:{en:"Annual Hosting",zh:"年付主机"}, desc:{en:"Valid on annual hosting plans",zh:"适用于年付主机方案"}, expiry:{en:"Until Dec 31",zh:"截止 12 月 31 日"}},
-      {code:"MAIL18", off:"¥18", offLabel:{en:"OFF",zh:"立减"}, title:{en:"Business Email",zh:"企业邮箱"}, desc:{en:"On your first mailbox order",zh:"首次购买邮箱可用"}, expiry:{en:"Until Jan 15",zh:"截止 1 月 15 日"}},
-      {code:"SSLFREE", off:"0¥", offLabel:{en:"SSL",zh:"SSL"}, title:{en:"Free SSL",zh:"免费证书"}, desc:{en:"Included with every web order",zh:"建站订单即赠"}, expiry:{en:"Always available",zh:"长期有效"}}
+      {code:"咨询客服", off:"年付", offLabel:{en:"SAVE",zh:"更省"}, title:{en:"Annual Billing",zh:"年付方案"}, desc:{en:"Longer terms cost less per month",zh:"周期越长，折合月价越低"}, expiry:{en:"Ask support for current offer",zh:"具体折扣咨询客服"}},
+      {code:"咨询客服", off:"批量", offLabel:{en:"BULK",zh:"批量"}, title:{en:"Bulk Domains & Hosting",zh:"域名主机批量采购"}, desc:{en:"Volume pricing for agencies and teams",zh:"服务商与团队可谈量价"}, expiry:{en:"Ask support for quotation",zh:"报价请联系客服"}},
+      {code:"咨询客服", off:"续费", offLabel:{en:"RENEW",zh:"提醒"}, title:{en:"Renewal Reminder",zh:"到期续费提醒"}, desc:{en:"We notify you before expiry",zh:"到期前邮件提醒，避免掉线"}, expiry:{en:"Automatic for all services",zh:"全部服务默认开启"}}
     ];
 
     var STEPS = [
@@ -294,7 +294,7 @@ var I18N = {
         el.innerHTML='<div class="left"><b>'+c.off+'</b><span>'+c.offLabel[lang]+'</span></div><div class="body"><h3>'+c.title[lang]+'</h3><p>'+c.desc[lang]+' · '+c.expiry[lang]+'</p><span class="code"><code>'+c.code+'</code></span></div><button class="claim">'+t("coupon.claim")+'</button>';
         box.appendChild(el);
       });
-      box.querySelectorAll(".claim").forEach(function(btn){btn.onclick=function(){btn.classList.add("done");btn.textContent=t("coupon.claimed");};});
+      box.querySelectorAll(".claim").forEach(function(btn){btn.onclick=function(){window.location.href="mailto:tieniys@163.com?subject=%E5%92%A8%E8%AF%A2%E4%BC%98%E6%83%A0";};});
     }
 
     // ===== views =====
