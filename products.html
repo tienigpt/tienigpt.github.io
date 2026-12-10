@@ -48,6 +48,8 @@
     table.tld{font-size:13px}
     table.tld th,table.tld td{padding:8px 6px}
   }
+  .snote{background:#f7faf9;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0 4px;font-size:13px;color:var(--muted);line-height:1.85}
+  .snote b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -72,8 +74,8 @@
 
 <main class="wrap">
   <div class="phead">
-    <h1>全部产品与实时价格</h1>
-    <p>价格每 24 小时自动同步一次，均为含税人民币价；下单后按付款顺序开通。</p>
+    <h1>产品与代购开通服务</h1>
+    <p>下面标的是上游服务商的官方参考价（含税人民币，每 24 小时同步）。我们提供的是<b>代购、代配置与技术支持服务</b>，服务费单独报价、开通前先确认；域名和服务器也可以用你自己的账号购买，我们代操作。</p>
   </div>
 
   <div class="layout">
@@ -86,7 +88,7 @@
 
 <script>
 const CATS = [
-  {key:"domains",       name:"域名注册",     note:"348 个后缀"},
+  {key:"domains",       name:"域名代注册",   note:"348 个后缀"},
   {key:"hosting",       name:"分销主机",     note:"cPanel 多站点"},
   {key:"linux_hosting", name:"Linux 虚拟主机", note:"建站首选"},
   {key:"windows_hosting",name:"Windows 主机", note:"ASP/.NET"},
@@ -125,7 +127,7 @@ function renderDomainTable(list){
     </tr>`).join("");
   return `<div class="toolbar"><input id="q" placeholder="搜索后缀，例如 .com / .cn / .shop"></div>
     <div class="tldwrap"><table class="tld" id="tldTable">
-      <thead><tr><th>后缀</th><th style="text-align:right">1 年</th><th style="text-align:right">2 年</th><th style="text-align:right">3 年</th><th style="text-align:right">5 年</th><th style="text-align:right">10 年</th></tr></thead>
+      <thead><tr><th>后缀（官方参考价）</th><th style="text-align:right">1 年</th><th style="text-align:right">2 年</th><th style="text-align:right">3 年</th><th style="text-align:right">5 年</th><th style="text-align:right">10 年</th></tr></thead>
       <tbody>${body}</tbody>
     </table></div>`;
 }
@@ -135,7 +137,7 @@ function renderCards(list){
   return `<div class="grid">` + list.map(p=>`
     <div class="item">
       <div class="nm">${p.name||"套餐"}</div>
-      <div class="pr">${p.price!=null?money(p.price):"咨询"}<small>${p.unit||""}</small></div>
+      <div class="pr"><small style="font-size:12px;color:var(--muted);font-weight:400">官方价 </small>${p.price!=null?money(p.price):"咨询"}<small>${p.unit||""}</small></div>
       ${(p.features&&p.features.length)?`<ul>${p.features.slice(0,5).map(f=>`<li>${f}</li>`).join("")}</ul>`:""}
     </div>`).join("") + `</div>`;
 }
@@ -147,10 +149,14 @@ function paint(){
   const list = (DATA && DATA[cat]) || [];
   $("#panel").innerHTML =
     `<h2>${meta.name}</h2>
-     <div class="sub">${meta.note} · 共 ${list.length} 项 · 数据同步于 ${(DATA&&DATA.synced_at||"").replace("T"," ").slice(0,16)}</div>
+     <div class="sub">${meta.note} · 共 ${list.length} 项 · 官方参考价 · 数据同步于 ${(DATA&&DATA.synced_at||"").replace("T"," ").slice(0,16)}</div>
      ${cat==="domains" ? renderDomainTable(list) : renderCards(list)}
+     <div class="snote">
+       <b>关于价格</b>：以上为上游官方价，非我们的销售价。我们收取的是代购与技术服务的服务费，费率按产品类型单独报价，开通前书面确认，不会在官方价之外另加隐藏费用。
+       <br><b>关于主体</b>：资源合同与所有权归属上游服务商，我们负责选型、代购、配置、迁移与售后响应。
+     </div>
      <div class="cta">
-       <a href="pay.html">去下单（扫码付款）</a>
+       <a href="mailto:tieniys@163.com?subject=咨询开通服务">咨询开通与报价</a>
        <a class="ghost" href="payments.html">看看怎么付款</a>
      </div>`;
   if(cat==="domains"){
