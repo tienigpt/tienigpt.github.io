@@ -18,7 +18,7 @@ jobs:
       - name: Build site zip
         run: |
           mkdir -p out
-          for f in index.html style.css app.js logo.png favicon.png favicon.ico apple-touch-icon.png bgm.mp3; do
+          for f in index.html style.css app.js products.json logo.png favicon.png favicon.ico apple-touch-icon.png bgm.mp3; do
             if [ -f "$f" ]; then cp "$f" out/; fi
           done
           cd out && zip -q -r ../site.zip . && cd ..

@@ -474,4 +474,85 @@ var I18N = {
       document.addEventListener("mouseout",function(e){ if(e.target.closest && e.target.closest(sel)) ring.classList.remove("hover"); });
     })();
 
-    renderText(); countUp();
+
+    // ---- 同步代理商商城真实价格（products.json 由同步脚本每日生成）----
+    function money(v){
+      if(v===null||v===undefined||isNaN(v)) return "—";
+      var n=parseFloat(v);
+      return "¥"+(Math.round(n*100)%100===0 ? n.toFixed(0) : n.toFixed(2));
+    }
+    var POPULAR=[".com",".cn",".net",".org",".io",".shop",".xyz",".top"];
+    function applyProducts(d){
+      if(!d||!d.domains||!d.domains.length) return;
+      var map={}, list=[];
+      d.domains.forEach(function(x){ if(x.y1){ map[x.tld]=x; list.push(x); } });
+
+      var cards=[];
+      POPULAR.forEach(function(k){ if(map[k]) cards.push({ext:k, price:money(map[k].y1)}); });
+      if(cards.length>=3){ TLDS=cards; renderTlds(); }
+
+      // 产品卡价格同步
+      if(window.PRODS && PRODS.length){
+        var minHost=null, mapAll=map;
+        if(d.hosting&&d.hosting.length){ d.hosting.forEach(function(h){ if(h.price&&(minHost===null||h.price<minHost)) minHost=h.price; }); }
+        PRODS.forEach(function(p){
+          if(p.id===1 && mapAll[".com"]){ p.price=money(mapAll[".com"].y1); p.priceNum=mapAll[".com"].y1; }
+          if(p.id===2 && minHost){ p.price=money(minHost); p.priceNum=minHost; }
+          if(p.id===3 && d.email&&d.email.length){ p.price=money(d.email[0].price); p.priceNum=d.email[0].price; }
+          if(p.id===4 && d.ssl&&d.ssl.length){ p.price=money(d.ssl[0].price); p.priceNum=d.ssl[0].price; }
+          if(p.id===5 && d.servers&&d.servers.length){
+            p.icon="🖥️";
+            p.name={en:"Dedicated Server",zh:"独立服务器"};
+            p.tag={en:"Full bare-metal performance for heavy workloads.",zh:"独占硬件性能，适合高负载业务。"};
+            p.features=[{en:"NVMe plans, high-memory options",zh:"NVMe 高性能机型，可选大内存"},{en:"Latest generation processors",zh:"新一代处理器"},{en:"Deployed within minutes",zh:"下单后分钟级开通"}];
+            p.price=money(d.servers[0].price); p.priceNum=d.servers[0].price;
+          }
+        });
+        renderProducts();
+      }
+
+      if(d.hosting&&d.hosting.length){
+        PLANS=d.hosting.slice(0,4).map(function(h,i){
+          var nm=h.name||("方案 "+(i+1));
+          return {name:{en:nm,zh:nm}, price:money(h.price), unit:{en:"/mo",zh:"/月"}, hot:(i===1),
+            feats:(function(){
+              var out=[],seen={};
+              h.features.forEach(function(f){
+                var k=f.replace(/\s+/g,"");
+                if(!f||seen[k]||/不限流量\s*流量$/.test(k)) return;
+                seen[k]=1; out.push({en:f,zh:f});
+              });
+              return out.slice(0,4);
+            })()};
+        });
+        renderPlans();
+      }
+
+      var body=document.getElementById("tldTableBody");
+      if(body){
+        body.innerHTML=list.map(function(x){
+          function c(v){ return v?money(v):'<span class="na">—</span>'; }
+          return '<tr><td>'+x.tld+'</td><td>'+c(x.y1)+'</td><td>'+c(x.y2)+'</td><td>'+c(x.y3)+'</td><td>'+c(x.y5)+'</td><td>'+c(x.y10)+'</td></tr>';
+        }).join("");
+        var cnt=document.getElementById("tldCount"); if(cnt) cnt.textContent=list.length;
+        var btn=document.getElementById("tldMoreBtn"); if(btn) btn.hidden=false;
+        var note=document.getElementById("tldNote");
+        if(note){
+          var day=(d.synced_at||"").slice(0,10);
+          note.textContent="价格实时同步自云喜互联官方商城 · 更新于 "+day+" · 均为人民币含税价，续费价格见商城结算页 · 手机上可左右滑动查看各年限";
+        }
+        var tb=document.getElementById("tldMoreBtn");
+        if(tb) tb.onclick=function(){
+          var w=document.getElementById("tldTableWrap");
+          w.hidden=!w.hidden;
+          this.textContent = w.hidden ? ("查看全部 "+list.length+" 个后缀实时价格") : "收起价格表";
+        };
+      }
+    }
+    function loadProducts(){
+      if(!window.fetch) return;
+      fetch("products.json",{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
+        .then(function(d){ if(d){ applyProducts(d); } }).catch(function(){});
+    }
+
+    renderText(); countUp(); loadProducts();

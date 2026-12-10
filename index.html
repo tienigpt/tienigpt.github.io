@@ -66,7 +66,7 @@
         </div>
         <div class="hero-card">
           <div class="hero-logo">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P5JCb3UbYo5rHWxEwp1crXRgnfb" alt="云喜互联 Logo">
+            <img src="logo.png" alt="云喜互联 Logo">
             <b>云喜互联</b>
           </div>
           <div class="hero-badges">
@@ -90,6 +90,18 @@
         <h2 class="sec-title" data-i18n="tld.title">Popular domain extensions</h2>
         <p class="sec-sub" data-i18n="tld.sub">Transparent first-year pricing; renewal shown at checkout.</p>
         <div class="tld-grid" id="tldGrid"></div>
+        <div class="tld-more">
+          <button class="tld-more-btn" id="tldMoreBtn" hidden>查看全部 <b id="tldCount">0</b> 个后缀实时价格</button>
+          <div class="tld-table-wrap" id="tldTableWrap" hidden>
+            <div class="tld-table-scroll">
+              <table class="tld-table">
+                <thead><tr><th>域名后缀</th><th>1 年</th><th>2 年</th><th>3 年</th><th>5 年</th><th>10 年</th></tr></thead>
+                <tbody id="tldTableBody"></tbody>
+              </table>
+            </div>
+            <p class="tld-note" id="tldNote"></p>
+          </div>
+        </div>
       </div>
     </section>
 
