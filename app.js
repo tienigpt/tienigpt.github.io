@@ -1,7 +1,8 @@
 var I18N = {
       en:{
-        "nav.domains":"Domains","nav.hosting":"Hosting","nav.email":"Email","nav.ssl":"SSL","nav.deals":"Deals","nav.login":"Login",
+        "nav.domains":"Domains","nav.hosting":"Hosting","nav.email":"Email","nav.ssl":"SSL","nav.deals":"Deals","nav.login":"Login","nav.signup":"Sign up",
         "hero.eyebrow":"☁️ Domains, Hosting & Web Services","hero.title1":"One platform,","hero.title2":"everything online",
+        "hero.buynote":"<b>怎么买：</b>在本站选好产品 → 进入官方商城注册账号 → 在线支付 → 域名/主机自动开通。价格与商城实时同步，续费同价按商城结算页为准。",
         "hero.sub":"Register a domain, launch hosting, set up business email and install SSL — transparent pricing, fast setup, email support whenever you need it.",
         "hero.searchph":"Search your perfect domain...","hero.searchbtn":"Search","hero.cta1":"See Plans","hero.cta2":"Contact Sales","hero.tag1":"24/7 support","hero.tag2":"Encrypted checkout","hero.tag3":"Fast setup",
         "badge.domains":"Domains Managed","badge.uptime":"Uptime","badge.customers":"Happy Customers","badge.support":"Support",
@@ -48,8 +49,9 @@ var I18N = {
         "chat.rep.human":"You can reach our team at tieniys@163.com, and we'll get back to you shortly.","chat.rep.default":"Thanks for your message! Our team will follow up shortly. You can also email tieniys@163.com."
       },
       zh:{
-        "nav.domains":"域名","nav.hosting":"主机","nav.email":"邮箱","nav.ssl":"SSL","nav.deals":"优惠","nav.login":"登录",
+        "nav.domains":"域名","nav.hosting":"主机","nav.email":"邮箱","nav.ssl":"SSL","nav.deals":"优惠","nav.login":"登录","nav.signup":"注册",
         "hero.eyebrow":"☁️ 域名 · 主机 · 网络服务","hero.title1":"一个平台，","hero.title2":"搞定全部上线",
+        "hero.buynote":"<b>怎么买：</b>在本站选好产品 → 进入官方商城注册账号 → 在线支付 → 域名/主机自动开通。价格与商城实时同步，续费以商城结算页为准。",
         "hero.sub":"注册域名、开通主机、配置企业邮箱与 SSL，价格透明、开通快，邮件随时联系客服。",
         "hero.searchph":"搜索您心仪的域名...","hero.searchbtn":"搜索","hero.cta1":"查看方案","hero.cta2":"联系销售","hero.tag1":"7×24 在线客服","hero.tag2":"交易加密保护","hero.tag3":"快速开通",
         "badge.domains":"管理域名","badge.uptime":"在线率","badge.customers":"满意客户","badge.support":"全天支持",
@@ -108,6 +110,7 @@ var I18N = {
     var RC_BASE="https://yx.supersite2.china.myorderbox.com";
     var RC_LINKS={
       login:"/login.php",
+      signup:"/login.php",
       cart:"/checkout.php",
       combo:"/combo-offers",
       domain:"/domain-registration/index.php",
