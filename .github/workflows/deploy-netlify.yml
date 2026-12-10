@@ -25,11 +25,16 @@ jobs:
           ls -lh site.zip
 
       - name: Upload to Netlify
+        env:
+          NF_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NF_SITE: ${{ secrets.NETLIFY_SITE_ID }}
         run: |
-          resp=$(curl -s -X POST \
-            -H "Authorization: Bearer ${{ secrets.NETLIFY_AUTH_TOKEN }}" \
-            -H "Content-Type: application/zip" \
-            --data-binary @site.zip \
-            "https://api.netlify.com/api/v1/sites/${{ secrets.NETLIFY_SITE_ID }}/deploys")
+          NF_SITE="$(printf '%s' "$NF_SITE" | tr -d '[:space:]')"
+          NF_TOKEN="$(printf '%s' "$NF_TOKEN" | tr -d '[:space:]')"
+          url="https://api.netlify.com/api/v1/sites/${NF_SITE}/deploys"
+          resp=$(curl -sS -X POST -H "Authorization: Bearer ${NF_TOKEN}" -H "Content-Type: application/zip" --data-binary @site.zip "$url")
           echo "$resp" | head -c 600
-          echo "$resp" | grep -q '"state"' || { echo "部署请求失败"; exit 1; }
+          case "$resp" in
+            *'"state"'*) echo "部署请求已提交";;
+            *) echo "部署请求失败"; exit 1;;
+          esac
