@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于我们与服务费 | 云喜互联</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .ahead{padding:38px 0 4px;text-align:center}
+  .ahead h1{font-size:30px;color:var(--primary-dark)}
+  .ahead p{color:var(--muted);margin-top:8px;font-size:14.5px}
+  .block{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--shadow);padding:26px 28px;margin:20px 0}
+  .block h2{font-size:19px;color:var(--primary-dark);margin-bottom:12px}
+  .block p{font-size:14.2px;color:var(--muted);line-height:1.95}
+  .block p b{color:var(--ink)}
+  .kv{display:grid;grid-template-columns:130px 1fr;gap:10px 18px;font-size:14.2px;color:var(--muted)}
+  .kv div:nth-child(odd){color:var(--ink);font-weight:600}
+  table.fee{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  table.fee th,table.fee td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left}
+  table.fee th{background:var(--primary-soft);color:var(--primary-dark);font-weight:600;font-size:13.5px}
+  table.fee td:last-child{text-align:right;color:var(--ink);font-weight:600;white-space:nowrap}
+  .tip{background:#fff8ec;border:1px solid #f3ddb8;border-radius:14px;padding:14px 16px;font-size:13.4px;color:#8a5b16;line-height:1.85;margin-top:16px}
+  .foot{padding:26px 0 60px;text-align:center;font-size:12.6px;color:var(--muted);line-height:2}
+  @media(max-width:860px){
+    .ahead h1{font-size:24px}
+    .block{padding:18px}
+    .kv{grid-template-columns:1fr;gap:4px 0}
+    .kv div:nth-child(odd){margin-top:8px}
+    table.fee{font-size:13px}
+    table.fee th,table.fee td{padding:9px 6px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="云喜互联">
+      <span class="name">云喜互联<small>YUNXI Internet</small></span>
+    </a>
+    <nav class="menu">
+      <a href="products.html">全部产品</a>
+      <a href="about.html">关于与服务费</a>
+      <a href="payments.html">付款方式</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn-ghost-sm" href="pay.html" style="text-decoration:none;display:inline-flex;align-items:center">扫码下单</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="ahead">
+    <h1>关于我们</h1>
+    <p>一个做实事的个体服务商：帮你买、帮你配、出问题帮你扛。</p>
+  </div>
+
+  <div class="block">
+    <h2>经营主体</h2>
+    <div class="kv">
+      <div>经营者名称</div><div>龙港市知微见著电子商务商行</div>
+      <div>主体类型</div><div>个体工商户</div>
+      <div>服务内容</div><div>网站建设、服务器与域名代购代配置、运维托管、技术支持</div>
+      <div>联系邮箱</div><div>tieniys@163.com</div>
+      <div>服务时间</div><div>工作日 9:00–21:00，节假日处理紧急故障</div>
+    </div>
+    <div class="tip">
+      我们是个体工商户，不持有增值电信业务经营许可证（IDC/ISP），因此<b>不自行销售、不转租域名与服务器资源</b>。域名、主机、VPS、SSL 等资源的所有权和合同均归上游服务商（如阿里云、腾讯云及海外注册商），我们提供的是代购、代配置与技术支持服务。
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>服务费价目</h2>
+    <p style="margin-bottom:12px">官方资源费由上游按官网价收取，以下是我们的技术服务费，明码标价、开通前确认、不临时加价。</p>
+    <table class="fee">
+      <thead><tr><th>服务项目</th><th>说明</th><th>服务费</th></tr></thead>
+      <tbody>
+        <tr><td>域名代注册 / 代续费</td><td>含实名协助、解析配置</td><td>¥20 / 个</td></tr>
+        <tr><td>域名转入与解析迁移</td><td>含 DNS 记录迁移、生效验证</td><td>¥50 / 域名</td></tr>
+        <tr><td>主机 / VPS 开通与环境配置</td><td>含系统初始化、面板安装</td><td>¥80 / 次</td></tr>
+        <tr><td>网站迁移</td><td>含文件、数据库、域名切换</td><td>¥200 / 站</td></tr>
+        <tr><td>SSL 证书部署与 HTTPS 改造</td><td>含证书申请、自动续期配置</td><td>¥100 / 站</td></tr>
+        <tr><td>企业邮箱开通与解析</td><td>含 MX/SPF/DKIM 配置</td><td>¥60 / 次</td></tr>
+        <tr><td>网站建设（模板站）</td><td>5 页内，含手机端适配</td><td>¥600 起</td></tr>
+        <tr><td>网站建设（定制）</td><td>按需求评估</td><td>¥2000 起</td></tr>
+        <tr><td>运维托管</td><td>监控、备份、补丁、月报</td><td>¥100 / 月</td></tr>
+        <tr><td>紧急故障处理</td><td>2 小时内响应</td><td>¥150 / 次</td></tr>
+        <tr><td>备案协助</td><td>材料整理、提交指导（不含代办资质）</td><td>¥200 / 次</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">
+      上表为常规报价，复杂需求按工作量单独报价，报价单会写明工作项、周期与金额，双方确认后再开工。可开电子普通发票。
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>服务流程</h2>
+    <p>
+      <b>1. 说需求</b>：邮件或扫码下单页留言，说明要买什么、做什么。<br>
+      <b>2. 出方案与报价</b>：给出资源选型（官方价格 + 服务费），一次说清总花费。<br>
+      <b>3. 付款</b>：支付宝 / 微信 / 对公，备注订单号。<br>
+      <b>4. 代购与配置</b>：用你的账号买，或我们代购后把账号交给你，工作完成后发交付说明。<br>
+      <b>5. 售后</b>：资源本身的问题走上游工单，配置和运维问题找我们，不甩锅。
+    </p>
+  </div>
+
+  <div class="block">
+    <h2>退款与责任</h2>
+    <p>
+      服务未开始时全额退款；已开始按已完成工作项结算。<br>
+      上游资源的费用按上游退款政策执行（多数域名注册后不可退，主机可按剩余周期退）。<br>
+      因上游服务中断造成的损失，我们协助追责与迁移，但不承担超出服务费范围的赔偿。
+    </p>
+  </div>
+
+  <div class="foot">
+    云喜互联 · 龙港市知微见著电子商务商行（个体工商户）<br>
+    联系邮箱 tieniys@163.com · 本站为技术服务站点，不销售域名与服务器资源
+  </div>
+</main>
+</body>
+</html>
