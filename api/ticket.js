@@ -125,6 +125,37 @@ async function sendMail({ host, port, user, pass, from, to, subject, text }) {
   } catch (e) {}
 }
 
+// 免费通道：FormSubmit 中转投递（无需服务器、无需授权码，首次会发激活邮件）
+async function sendViaRelay({ to, subject, text }) {
+  const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      Origin: 'https://jkhy.cc.cd',
+      Referer: 'https://jkhy.cc.cd/tickets.html',
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      'Accept-Language': 'zh-CN,zh;q=0.9',
+    },
+    body: JSON.stringify({
+      _subject: subject,
+      _template: 'box',
+      _captcha: 'false',
+      '工单内容': text,
+    }),
+  });
+  const body = await r.text();
+  if (/Activation/i.test(body)) {
+    const err = new Error('通道待激活');
+    err.code = 'NEED_ACTIVATION';
+    throw err;
+  }
+  if (!r.ok || /"success"\s*:\s*"false"/i.test(body)) {
+    throw new Error('relay ' + r.status + ' ' + body.slice(0, 200));
+  }
+  return body;
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
@@ -164,10 +195,7 @@ module.exports = async (req, res) => {
   const host = process.env.TICKET_SMTP_HOST || 'smtp-mail.outlook.com';
   const port = Number(process.env.TICKET_SMTP_PORT || 587);
 
-  if (!user || !pass) {
-    res.status(503).json({ ok: false, error: '工单通道尚未配置，请稍后重试' });
-    return;
-  }
+  const relayTo = process.env.TICKET_MAIL_TO || 'tieniys@outlook.com';
 
   const no = 'YX' + Date.now().toString().slice(-8);
   const text = [
@@ -183,20 +211,30 @@ module.exports = async (req, res) => {
     `来源：${clean(body.page, 120) || '站点工单页'}`,
   ].join('\n');
 
+  const subject = `【云喜互联工单】${topic || '新工单'} ${no}`;
+
   try {
-    await sendMail({
-      host,
-      port,
-      user,
-      pass,
-      from: process.env.TICKET_MAIL_FROM || user,
-      to,
-      subject: `【云喜互联工单】${topic || '新工单'} ${no}`,
-      text,
-    });
+    if (user && pass) {
+      await sendMail({
+        host,
+        port,
+        user,
+        pass,
+        from: process.env.TICKET_MAIL_FROM || user,
+        to,
+        subject,
+        text,
+      });
+    } else {
+      await sendViaRelay({ to: relayTo, subject, text });
+    }
     res.status(200).json({ ok: true, no });
   } catch (e) {
     console.error('ticket send failed', e && e.message);
+    if (e && e.code === 'NEED_ACTIVATION') {
+      res.status(503).json({ ok: false, error: '工单通道待激活，请在收件邮箱点击激活邮件后重试' });
+      return;
+    }
     res.status(500).json({ ok: false, error: '提交失败，请稍后再试' });
   }
 };
