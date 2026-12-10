@@ -1,5 +1,5 @@
 {
- "synced_at": "2026-12-10T13:28:49+08:00",
+ "synced_at": "2026-12-10T15:20:33+08:00",
  "source": "https://yx.supersite2.china.myorderbox.com",
  "currency": "CNY",
  "domains": [
@@ -98,14 +98,6 @@
    "y3": 557.68,
    "y5": 1037.26,
    "y10": 2236.21
-  },
-  {
-   "tld": ".ai",
-   "y1": null,
-   "y2": 1616.98,
-   "y3": 2425.47,
-   "y5": 4042.45,
-   "y10": 8084.9
   },
   {
    "tld": ".ai.in",
@@ -2854,6 +2846,234 @@
   "3月": 189.59,
   "1月": 189.59
  },
+ "linux_hosting": [
+  {
+   "name": "铜牌型",
+   "price": 7.0,
+   "unit": "/月",
+   "features": [
+    "单站点",
+    "1 GB 空间",
+    "10 GB 流量",
+    "25 个邮件账户"
+   ]
+  },
+  {
+   "name": "银牌型",
+   "price": 14.0,
+   "unit": "/月",
+   "features": [
+    "单站点",
+    "10 GB 空间",
+    "50 GB 流量",
+    "250 个邮件账户"
+   ]
+  },
+  {
+   "name": "金牌型",
+   "price": 16.0,
+   "unit": "/月",
+   "features": [
+    "单站点",
+    "20 GB 空间",
+    "100 GB 流量",
+    "500 个邮件账户"
+   ]
+  },
+  {
+   "name": "Standard",
+   "price": 18.0,
+   "unit": "/月",
+   "features": [
+    "单站点",
+    "20 GB 空间",
+    "200 GB 流量",
+    "10 个邮件账户"
+   ]
+  }
+ ],
+ "windows_hosting": [
+  {
+   "name": "个人型",
+   "price": 6.5,
+   "unit": "/月",
+   "features": [
+    "Single Website",
+    "1 GB NVMe SSD Storage",
+    "10 GB 流量",
+    "Free Plesk"
+   ]
+  },
+  {
+   "name": "普通型",
+   "price": 15.0,
+   "unit": "/月",
+   "features": [
+    "Single Website",
+    "5 GB NVMe SSD Storage",
+    "25 GB 流量",
+    "Free Plesk"
+   ]
+  },
+  {
+   "name": "商务型",
+   "price": 16.0,
+   "unit": "/月",
+   "features": [
+    "Single Website",
+    "20 GB NVMe SSD Storage",
+    "50 GB 流量",
+    "Free Plesk"
+   ]
+  },
+  {
+   "name": "Essential",
+   "price": 18.0,
+   "unit": "/月",
+   "features": [
+    "Single Website",
+    "20 GB NVMe SSD Storage",
+    "200 GB 流量",
+    "Free Plesk"
+   ]
+  }
+ ],
+ "vps": [
+  {
+   "name": "KVM VPS 1核 2GB",
+   "price": 46.8,
+   "unit": "/月",
+   "features": [
+    "CPU 1 核",
+    "内存 2 GB",
+    "NVMe 50 GB",
+    "带宽 1 TB/月"
+   ]
+  },
+  {
+   "name": "KVM VPS 2核 4GB",
+   "price": 103.2,
+   "unit": "/月",
+   "features": [
+    "CPU 2 核",
+    "内存 4 GB",
+    "NVMe 100 GB",
+    "带宽 2 TB/月"
+   ]
+  },
+  {
+   "name": "KVM VPS 4核 8GB",
+   "price": 222.0,
+   "unit": "/月",
+   "features": [
+    "CPU 4 核",
+    "内存 8 GB",
+    "NVMe 200 GB",
+    "带宽 3 TB/月"
+   ]
+  },
+  {
+   "name": "KVM VPS 4核 12GB",
+   "price": 334.8,
+   "unit": "/月",
+   "features": [
+    "CPU 4 核",
+    "内存 12 GB",
+    "NVMe 300 GB",
+    "带宽 4 TB/月"
+   ]
+  },
+  {
+   "name": "KVM VPS 6核 12GB",
+   "price": 397.2,
+   "unit": "/月",
+   "features": [
+    "CPU 6 核",
+    "内存 12 GB",
+    "NVMe 350 GB",
+    "带宽 5 TB/月"
+   ]
+  },
+  {
+   "name": "KVM VPS 6核 16GB",
+   "price": 453.6,
+   "unit": "/月",
+   "features": [
+    "CPU 6 核",
+    "内存 16 GB",
+    "NVMe 400 GB",
+    "带宽 6 TB/月"
+   ]
+  },
+  {
+   "name": "KVM VPS 8核 16GB",
+   "price": 501.6,
+   "unit": "/月",
+   "features": [
+    "CPU 8 核",
+    "内存 16 GB",
+    "NVMe 450 GB",
+    "带宽 8 TB/月"
+   ]
+  },
+  {
+   "name": "KVM VPS 8核 32GB",
+   "price": 558.0,
+   "unit": "/月",
+   "features": [
+    "CPU 8 核",
+    "内存 32 GB",
+    "NVMe 500 GB",
+    "带宽 16 TB/月"
+   ]
+  }
+ ],
+ "servers": [
+  {
+   "name": "独立服务器（起价）",
+   "price": 745.2,
+   "unit": "/mo",
+   "features": []
+  }
+ ],
+ "reseller_windows": [
+  {
+   "name": "铜牌",
+   "price": 140.0,
+   "unit": "/月",
+   "features": [
+    "10 GB 空间",
+    "200 GB 流量"
+   ]
+  },
+  {
+   "name": "银牌",
+   "price": 162.0,
+   "unit": "/月",
+   "features": [
+    "25 GB 空间",
+    "500 GB 流量"
+   ]
+  },
+  {
+   "name": "金牌",
+   "price": 210.0,
+   "unit": "/月",
+   "features": [
+    "50 GB 空间",
+    "1000 GB 流量"
+   ]
+  },
+  {
+   "name": "白金",
+   "price": 320.0,
+   "unit": "/月",
+   "features": [
+    "100 GB 空间",
+    "2000 GB 流量"
+   ]
+  }
+ ],
  "ssl": [
   {
    "name": "Standard SSL",
@@ -2905,19 +3125,38 @@
    ]
   }
  ],
- "servers": [
-  {
-   "name": "独立服务器（起价）",
-   "price": 745.2,
-   "unit": "/mo",
-   "features": []
-  }
- ],
  "email": [
   {
    "name": "企业邮箱 Lite",
    "price": 1.8,
    "unit": "/账号/月",
+   "features": []
+  }
+ ],
+ "builder": [
+  {
+   "name": "Combo Website Plan",
+   "price": 19.2,
+   "unit": "/月",
+   "features": [
+    "5 个页面",
+    "空间 - 2 GB",
+    "流量 - 不限流量",
+    "邮件账户 - 10"
+   ]
+  }
+ ],
+ "combo": [
+  {
+   "name": "域名+邮局",
+   "price": 22.0,
+   "unit": "/月",
+   "features": []
+  },
+  {
+   "name": "域名+自助建站",
+   "price": 36.0,
+   "unit": "/月",
    "features": []
   }
  ]

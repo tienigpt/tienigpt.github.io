@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>付款方式 | 云喜互联</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .phead{padding:38px 0 6px;text-align:center}
+  .phead h1{font-size:30px;color:var(--primary-dark)}
+  .phead p{color:var(--muted);margin-top:8px;font-size:14.5px}
+  .pays{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:24px 0 20px}
+  .pay{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:24px;box-shadow:var(--shadow);display:flex;gap:20px}
+  .pay .qr{width:168px;flex:0 0 168px;text-align:center}
+  .pay .qr img{width:100%;border:1px solid var(--line);border-radius:12px;display:block}
+  .pay .qr .ph{width:100%;aspect-ratio:1/1;border:1px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:10px;background:#fafcfb}
+  .pay h3{font-size:18px;color:var(--primary-dark);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .badge{font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;background:var(--primary-soft);color:var(--primary-dark)}
+  .badge.off{background:#f3f4f4;color:var(--muted)}
+  .pay p{font-size:13.8px;color:var(--muted);line-height:1.85}
+  .pay p b{color:var(--ink)}
+  .pay ol{margin:8px 0 0 18px;font-size:13.6px;color:var(--muted);line-height:1.9}
+  .pay .act{margin-top:14px}
+  .pay .act a{display:inline-block;background:var(--grad);color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600}
+  .pay .act a.ghost{background:#fff;color:var(--primary-dark);border:1px solid var(--line);margin-left:8px}
+  .notes{background:var(--primary-soft);border-radius:var(--rad);padding:22px 26px;margin:6px 0 60px;font-size:14px;color:var(--primary-dark);line-height:1.95}
+  .notes b{color:var(--ink)}
+  [hidden]{display:none!important}
+  @media(max-width:860px){
+    .pays{grid-template-columns:1fr;gap:14px}
+    .pay{flex-direction:column;padding:18px}
+    .pay .qr{width:150px;flex:none;margin:0 auto}
+    .phead h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="云喜互联">
+      <span class="name">云喜互联<small>YUNXI Internet</small></span>
+    </a>
+    <nav class="menu">
+      <a href="products.html">全部产品</a>
+      <a href="payments.html">付款方式</a>
+      <a href="pay.html">扫码下单</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn-ghost-sm" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">返回首页</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="phead">
+    <h1>付款方式</h1>
+    <p>国内扫码、海外 PayPal、企业对公转账，都可以。付款后备注订单号，10 分钟内开通。</p>
+  </div>
+
+  <div class="pays">
+    <div class="pay">
+      <div class="qr">
+        <img src="alipay-qr.png" alt="支付宝收款码">
+      </div>
+      <div>
+        <h3>支付宝 <span class="badge">推荐</span></h3>
+        <p>扫码转账，金额与服务费一致即可。</p>
+        <ol>
+          <li>打开支付宝扫左侧二维码</li>
+          <li>输入订单金额，<b>备注里填订单号</b></li>
+          <li>回下单页点「我已付款，提交订单」</li>
+        </ol>
+        <div class="act"><a href="pay.html">去扫码下单</a></div>
+      </div>
+    </div>
+
+    <div class="pay" id="wxCard" hidden>
+      <div class="qr">
+        <img src="wxpay-qr.png" alt="微信收款码">
+      </div>
+      <div>
+        <h3>微信支付 <span class="badge">可用</span></h3>
+        <p>微信扫码付款，同样在备注中填写订单号。</p>
+        <ol>
+          <li>打开微信「扫一扫」扫左侧二维码</li>
+          <li>输入订单金额，备注订单号</li>
+          <li>回下单页提交订单信息</li>
+        </ol>
+        <div class="act"><a href="pay.html">去扫码下单</a></div>
+      </div>
+    </div>
+
+    <div class="pay">
+      <div class="qr">
+        <div class="ph">海外客户<br>在商城结算时选 PayPal</div>
+      </div>
+      <div>
+        <h3>PayPal / 外币 <span class="badge">海外</span></h3>
+        <p>海外客户按美元结算，付款后系统自动开通。</p>
+        <ol>
+          <li>进入商城，币种切到 <b>USD</b></li>
+          <li>结算页选 <b>PayPal</b> 付款</li>
+          <li>付款成功即开通，无需人工核对</li>
+        </ol>
+        <div class="act">
+          <a href="https://yx.supersite2.china.myorderbox.com" target="_blank" rel="noopener">去商城付款</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pay">
+      <div class="qr">
+        <div class="ph">对公转账<br>账户信息见右侧</div>
+      </div>
+      <div>
+        <h3>对公转账 / 开票 <span class="badge off">需联系</span></h3>
+        <p>企业客户、需要开发票的订单走对公。</p>
+        <p style="margin-top:6px">
+          户名：<b>龙港市知微见著电子商务商行</b><br>
+          开户行／账号：<b>联系客服获取</b><br>
+          邮箱：<b>tieniys@163.com</b>
+        </p>
+        <div class="act">
+          <a href="mailto:tieniys@163.com?subject=对公转账咨询">邮件咨询</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <b>到账与开通</b>：支付宝／微信扫码付款后，请在下单页点「我已付款，提交订单」，系统会复制订单信息并发邮件给我们；核对到账后 10 分钟内开通（工作时间更快）。<br>
+    <b>为什么不用网页直接跳转支付</b>：国内网站收款需要域名备案，我们的主域是 .cd 后缀暂时无法备案，因此先用扫码 + 人工核对的方式，到账更快、也没有跳转失败的问题。<br>
+    <b>退款</b>：未开通前可全额退，开通后按剩余周期折算。
+  </div>
+</main>
+
+<script>
+// 微信收款码图片到位才展示微信通道
+(function(){
+  const t = new Image();
+  t.onload = ()=>{ document.getElementById("wxCard").hidden = false; };
+  t.src = "wxpay-qr.png";
+})();
+</script>
+</body>
+</html>
