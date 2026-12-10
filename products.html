@@ -88,6 +88,25 @@
 </main>
 
 <script>
+const MARGIN = {
+  domains: {rate:1.15, min:8},        // 域名：+15%，且每笔至少赚 8 元
+  hosting: {rate:1.20, min:0},
+  linux_hosting: {rate:1.20, min:0},
+  windows_hosting: {rate:1.20, min:0},
+  reseller_windows: {rate:1.20, min:0},
+  vps: {rate:1.20, min:0},
+  servers: {rate:1.18, min:0},
+  ssl: {rate:1.25, min:0},
+  email: {rate:1.20, min:0},
+  builder: {rate:1.20, min:0},
+  combo: {rate:1.15, min:0}
+};
+function costOf(cat, c){
+  const m = MARGIN[cat] || {rate:1.15, min:0};
+  if(c==null || c==="") return null;
+  return Math.round(Math.max(c*m.rate, c+m.min)*100)/100;
+}
+
 const CATS = [
   {key:"domains",       name:"域名代注册",   note:"348 个后缀"},
   {key:"hosting",       name:"分销主机",     note:"cPanel 多站点"},
@@ -120,25 +139,25 @@ function renderDomainTable(list){
   const rows = list.slice().sort((a,b)=>a.tld.localeCompare(b.tld));
   const body = rows.map(d=>`<tr>
       <td><b>${d.tld}</b></td>
-      <td class="num">${d.y1?money(d.y1):"—"}</td>
-      <td class="num">${d.y2?money(d.y2):"—"}</td>
-      <td class="num">${d.y3?money(d.y3):"—"}</td>
-      <td class="num">${d.y5?money(d.y5):"—"}</td>
-      <td class="num">${d.y10?money(d.y10):"—"}</td>
+      <td class="num">${d.y1?money(costOf("domains",d.y1)):"—"}</td>
+      <td class="num">${d.y2?money(costOf("domains",d.y2)):"—"}</td>
+      <td class="num">${d.y3?money(costOf("domains",d.y3)):"—"}</td>
+      <td class="num">${d.y5?money(costOf("domains",d.y5)):"—"}</td>
+      <td class="num">${d.y10?money(costOf("domains",d.y10)):"—"}</td>
     </tr>`).join("");
   return `<div class="toolbar"><input id="q" placeholder="搜索后缀，例如 .com / .cn / .shop"></div>
     <div class="tldwrap"><table class="tld" id="tldTable">
-      <thead><tr><th>后缀（官方参考价）</th><th style="text-align:right">1 年</th><th style="text-align:right">2 年</th><th style="text-align:right">3 年</th><th style="text-align:right">5 年</th><th style="text-align:right">10 年</th></tr></thead>
+      <thead><tr><th>后缀（含服务费售价）</th><th style="text-align:right">1 年</th><th style="text-align:right">2 年</th><th style="text-align:right">3 年</th><th style="text-align:right">5 年</th><th style="text-align:right">10 年</th></tr></thead>
       <tbody>${body}</tbody>
     </table></div>`;
 }
 
-function renderCards(list){
+function renderCards(list, cat){
   if(!list || !list.length) return `<p class="sub">该品类暂时取不到价格，可联系客服报价。</p>`;
   return `<div class="grid">` + list.map(p=>`
     <div class="item">
       <div class="nm">${p.name||"套餐"}</div>
-      <div class="pr"><small style="font-size:12px;color:var(--muted);font-weight:400">官方价 </small>${p.price!=null?money(p.price):"咨询"}<small>${p.unit||""}</small></div>
+      <div class="pr"><small style="font-size:12px;color:var(--muted);font-weight:400">售价 </small>${p.price!=null?money(costOf(cat,p.price)):"咨询"}<small>${p.unit||""}</small></div>
       ${(p.features&&p.features.length)?`<ul>${p.features.slice(0,5).map(f=>`<li>${f}</li>`).join("")}</ul>`:""}
     </div>`).join("") + `</div>`;
 }
@@ -150,8 +169,8 @@ function paint(){
   const list = (DATA && DATA[cat]) || [];
   $("#panel").innerHTML =
     `<h2>${meta.name}</h2>
-     <div class="sub">${meta.note} · 共 ${list.length} 项 · 官方参考价 · 数据同步于 ${(DATA&&DATA.synced_at||"").replace("T"," ").slice(0,16)}</div>
-     ${cat==="domains" ? renderDomainTable(list) : renderCards(list)}
+     <div class="sub">${meta.note} · 共 ${list.length} 项 · 售价 = 上游官方价 + 技术服务费 · 成本同步于 ${(DATA&&DATA.synced_at||"").replace("T"," ").slice(0,16)}</div>
+     ${cat==="domains" ? renderDomainTable(list) : renderCards(list, cat)}
      <div class="snote">
        <b>关于价格</b>：以上为上游官方价，非我们的销售价。我们收取的是代购与技术服务的服务费，费率按产品类型单独报价，开通前书面确认，不会在官方价之外另加隐藏费用。
        <br><b>关于主体</b>：资源合同与所有权归属上游服务商，我们负责选型、代购、配置、迁移与售后响应。
