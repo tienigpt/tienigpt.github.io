@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报价单生成 | 云喜互联</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .qhead{padding:36px 0 4px;text-align:center}
+  .qhead h1{font-size:28px;color:var(--primary-dark)}
+  .qhead p{color:var(--muted);margin-top:8px;font-size:14px}
+  .qwrap{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start;padding:22px 0 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--shadow);padding:22px}
+  .card h2{font-size:16px;color:var(--primary-dark);margin-bottom:14px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
+  input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .itemrow{display:grid;grid-template-columns:1.6fr .8fr .8fr 28px;gap:8px;margin-bottom:8px;align-items:end}
+  .itemrow .lbl{font-size:11.5px;color:var(--muted);display:block;margin-bottom:3px}
+  .del{border:none;background:#fdecec;color:#c33;border-radius:8px;height:36px;cursor:pointer;font-size:15px}
+  .addbtn{margin-top:6px;border:1px dashed var(--line);background:#fafcfb;color:var(--primary-dark);border-radius:10px;padding:8px;width:100%;cursor:pointer;font-size:13px}
+  .total{margin-top:14px;padding:12px 14px;background:var(--primary-soft);border-radius:12px;font-size:14px;color:var(--primary-dark)}
+  .total b{font-size:19px}
+  .out{white-space:pre-wrap;font-size:13.2px;line-height:1.85;background:#fbfdfc;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);min-height:300px}
+  .btns{display:flex;gap:10px;margin-top:12px}
+  .btns button{border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer}
+  .p1{background:var(--grad);color:#fff}
+  .p2{background:#fff;color:var(--primary-dark);border:1px solid var(--line)!important}
+  @media(max-width:880px){
+    .qwrap{grid-template-columns:1fr}
+    .itemrow{grid-template-columns:1.4fr .8fr .8fr 26px}
+    .qhead h1{font-size:23px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="云喜互联">
+      <span class="name">云喜互联<small>YUNXI Internet</small></span>
+    </a>
+    <nav class="menu">
+      <a href="products.html">全部产品</a>
+      <a href="about.html">关于与服务费</a>
+      <a href="payments.html">付款方式</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn-ghost-sm" href="pay.html" style="text-decoration:none;display:inline-flex;align-items:center">扫码下单</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="qhead">
+    <h1>报价单生成</h1>
+    <p>填客户、填三项数字，右边自动出可直接粘贴的邮件正文。</p>
+  </div>
+
+  <div class="qwrap">
+    <section class="card">
+      <h2>填写</h2>
+      <label>客户名称</label>
+      <input id="cust" placeholder="例：温州某某贸易有限公司 / 张先生">
+
+      <label>需求简述</label>
+      <input id="need" placeholder="例：企业官网一套 + 域名 + 云服务器一年">
+
+      <label>服务项目（官方价、服务费分开填，单位元）</label>
+      <div id="items"></div>
+      <button class="addbtn" onclick="addItem()">+ 添加一项</button>
+
+      <div class="row2" style="margin-top:6px">
+        <div>
+          <label>报价有效期</label>
+          <select id="valid">
+            <option value="7">7 天</option>
+            <option value="15" selected>15 天</option>
+            <option value="30">30 天</option>
+          </select>
+        </div>
+        <div>
+          <label>交付周期</label>
+          <select id="days">
+            <option value="1-3 个工作日">1-3 个工作日</option>
+            <option value="3-5 个工作日">3-5 个工作日</option>
+            <option value="5-7 个工作日">5-7 个工作日</option>
+            <option value="10-15 个工作日">10-15 个工作日</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="total">合计：<b id="sumAll">¥0</b>　（官方价 <span id="sumRes">¥0</span> + 服务费 <span id="sumFee">¥0</span>）</div>
+    </section>
+
+    <section class="card">
+      <h2>邮件正文（可直接粘贴）</h2>
+      <div class="out" id="out"></div>
+      <div class="btns">
+        <button class="p1" onclick="copyOut()">复制正文</button>
+        <button class="p2" onclick="mailTo()">用邮件发送</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const FEE_HINTS = [
+  ["域名代注册 / 代续费", 20],
+  ["域名转入与解析迁移", 50],
+  ["主机 / VPS 开通与环境配置", 80],
+  ["网站迁移", 200],
+  ["SSL 证书部署与 HTTPS 改造", 100],
+  ["企业邮箱开通与解析", 60],
+  ["网站建设（模板站）", 600],
+  ["网站建设（定制）", 2000],
+  ["运维托管（每月）", 100],
+  ["紧急故障处理", 150],
+  ["备案协助", 200],
+  ["其他（自行填写）", 0]
+];
+
+function money(n){
+  return "¥" + (Number(n)||0).toLocaleString("zh-CN", {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function addItem(name="", res="", fee=""){
+  const box = document.getElementById("items");
+  const div = document.createElement("div");
+  div.className = "itemrow";
+  div.innerHTML = `
+    <div><span class="lbl">项目</span><input class="it-name" value="${name}" placeholder="服务项目"></div>
+    <div><span class="lbl">官方价</span><input class="it-res" type="number" min="0" step="0.01" value="${res}" placeholder="0"></div>
+    <div><span class="lbl">服务费</span><input class="it-fee" type="number" min="0" step="0.01" value="${fee}" placeholder="0"></div>
+    <button class="del" title="删除">×</button>`;
+  div.querySelector(".del").onclick = ()=>{ div.remove(); render(); };
+  div.querySelectorAll("input").forEach(i=> i.addEventListener("input", render));
+  box.appendChild(div);
+  render();
+}
+
+function rows(){
+  return [...document.querySelectorAll("#items .itemrow")].map(r=>({
+    name: r.querySelector(".it-name").value.trim() || "服务项目",
+    res: Number(r.querySelector(".it-res").value) || 0,
+    fee: Number(r.querySelector(".it-fee").value) || 0
+  }));
+}
+
+function render(){
+  const list = rows();
+  const sumRes = list.reduce((a,b)=>a+b.res,0);
+  const sumFee = list.reduce((a,b)=>a+b.fee,0);
+  document.getElementById("sumRes").textContent = money(sumRes);
+  document.getElementById("sumFee").textContent = money(sumFee);
+  document.getElementById("sumAll").textContent = money(sumRes+sumFee);
+
+  const cust = document.getElementById("cust").value.trim() || "您好";
+  const need = document.getElementById("need").value.trim() || "（需求待补充）";
+  const valid = document.getElementById("valid").value;
+  const days = document.getElementById("days").value;
+
+  const lines = list.map((x,i)=>
+    `${i+1}. ${x.name}：官方价 ${money(x.res)} + 服务费 ${money(x.fee)} = ${money(x.res+x.fee)}`
+  ).join("\n");
+
+  const txt =
+`${cust}：
+
+根据您提出的需求（${need}），方案与报价如下。
+
+一、费用构成
+${lines || "（请先添加服务项目）"}
+
+合计：${money(sumRes+sumFee)}
+其中资源费 ${money(sumRes)}（按订购当日上游官方价收取，由您直接支付给服务商或凭订单凭证结算），技术服务费 ${money(sumFee)}（我方收取）。
+
+二、说明
+1. 资源所有权与服务合同归上游服务商，我方提供代购、配置、迁移与售后响应。
+2. 上述技术服务费包含${days}内的交付工作；范围变更按实际工作量另行报价并事先确认。
+3. 报价有效期 ${valid} 天，逾期资源价格可能随上游调整。
+4. 付款后开具增值税普通发票（自然人代开），如需专用发票我方无法提供。
+
+三、下一步
+您确认后回复本邮件，我发《技术服务协议》与付款方式，付款排期后即开始交付。
+
+方福利
+云喜互联 · 技术服务
+tieniys@163.com`;
+
+  document.getElementById("out").textContent = txt;
+  window.__txt = txt;
+}
+
+function copyOut(){
+  const t = window.__txt || "";
+  navigator.clipboard.writeText(t).then(()=>{
+    const b = document.querySelector(".p1");
+    const old = b.textContent; b.textContent = "已复制";
+    setTimeout(()=> b.textContent = old, 1200);
+  }).catch(()=>{
+    const ta = document.createElement("textarea");
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  });
+}
+
+function mailTo(){
+  const sub = encodeURIComponent("报价单 · " + (document.getElementById("cust").value.trim() || "技术服务"));
+  const body = encodeURIComponent(window.__txt || "");
+  location.href = "mailto:tieniys@163.com?subject=" + sub + "&body=" + body;
+}
+
+["cust","need","valid","days"].forEach(id=>{
+  const el = document.getElementById(id);
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+});
+
+addItem("网站建设（模板站）", 0, 600);
+addItem("域名代注册 / 代续费", 78, 20);
+addItem("主机开通与环境配置", 0, 80);
+render();
+</script>
+</body>
+</html>
