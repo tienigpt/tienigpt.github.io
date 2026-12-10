@@ -188,7 +188,7 @@ ${lines || "（请先添加服务项目）"}
 您确认后回复本邮件，我发《技术服务协议》与付款方式，付款排期后即开始交付。
 
 云喜互联 · 技术服务
-tieniys@163.com`;
+在线留言：tickets.html`;
 
   document.getElementById("out").textContent = txt;
   window.__txt = txt;
@@ -208,9 +208,7 @@ function copyOut(){
 }
 
 function mailTo(){
-  const sub = encodeURIComponent("报价单 · " + (document.getElementById("cust").value.trim() || "技术服务"));
-  const body = encodeURIComponent(window.__txt || "");
-  location.href = "mailto:tieniys@163.com?subject=" + sub + "&body=" + body;
+  location.href = "tickets.html";
 }
 
 ["cust","need","valid","days"].forEach(id=>{

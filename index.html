@@ -15,7 +15,7 @@
 
   <div class="topbar">
     <div class="wrap">
-      <a href="mailto:tieniys@163.com">✉️ tieniys@163.com</a>
+      <a href="tickets.html">✉️ 提交工单</a>
       <div class="lang-switch">
         <button id="btn-en" onclick="setLang('en')">EN</button>
         <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
@@ -62,7 +62,7 @@
           <div class="domain-result" id="domainResult" hidden></div>
           <div class="hero-btns">
             <button class="btn btn-solid" onclick="goRC(RC_LINKS.combo)" data-i18n="hero.cta1">See Plans</button>
-            <a class="btn btn-ghost" href="mailto:tieniys@163.com" data-i18n="hero.cta2">Contact Sales</a>
+            <a class="btn btn-ghost" href="tickets.html" data-i18n="hero.cta2">Contact Sales</a>
           </div>
           <div class="buy-note"><b data-i18n="buy.label">How to buy</b> <span data-i18n="hero.buynote"></span></div>
           <div class="hero-tags">
@@ -217,7 +217,7 @@
         <p class="sec-sub" data-i18n="contact.sub">Leave a message or reach us directly.</p>
         <div class="contact-grid">
           <div class="contact-info">
-            <div class="ci-line"><span class="ic">✉️</span><span>tieniys@163.com</span></div>
+            <div class="ci-line"><span class="ic">✉️</span><span>提交工单</span></div>
             <div class="ci-line"><span class="ic">📞</span><span>+86 13868712063</span></div>
             <div class="ci-line"><span class="ic">🕐</span><span data-i18n="contact.hours">7×24 online support</span></div>
           </div>
@@ -269,6 +269,30 @@
         </div>
       </div>
     </div>
+
+    <!-- ===== 下级代理商登录 ===== -->
+    <div class="rs-box" id="rsBox">
+      <div class="rs-head">
+        <h3 data-i18n="rs.title">下级代理商登录</h3>
+        <p data-i18n="rs.sub">用总部为你开通的代理编号与密码，进入代理商后台管理价格、客户与订单。</p>
+      </div>
+      <form class="rs-form" id="rsForm" onsubmit="return resellerLogin(event)">
+        <div class="field">
+          <label data-i18n="rs.acc">代理编号 / 登录名</label>
+          <input type="text" id="rsAcc" autocomplete="username" placeholder="例如 490791-01">
+        </div>
+        <div class="field">
+          <label data-i18n="rs.pass">密码</label>
+          <input type="password" id="rsPass" autocomplete="current-password" placeholder="总部下发的密码">
+        </div>
+        <button class="submit" type="submit" data-i18n="rs.submit">进入代理后台</button>
+        <div class="form-hint" id="rsHint"></div>
+      </form>
+      <div class="rs-foot">
+        <span data-i18n="rs.note">还没有代理资格？</span>
+        <a href="tickets.html" data-i18n="rs.apply">提交工单申请下级代理</a>
+      </div>
+    </div>
   </div>
 
   <footer data-view="home">
@@ -298,7 +322,7 @@
         <div>
           <h4 data-i18n="footer.contact">Contact</h4>
           <ul>
-            <li><a href="mailto:tieniys@163.com">tieniys@163.com</a></li>
+            <li><a href="tickets.html">提交工单</a></li>
             <li><span data-i18n="footer.support">Support Center</span></li>
           </ul>
         </div>
@@ -341,6 +365,6 @@
   <div class="chat-fab" id="chatFab" onclick="toggleChat()">💬</div>
 
   <script src="app.js"></script>
-<div style="text-align:center;font-size:12.5px;color:var(--muted);padding:26px 0 40px;line-height:1.9">云喜互联 · 个人独立技术服务· tieniys@163.com<br><a href="about.html" style="color:var(--primary-dark)">关于我们与服务费</a></div>
+<div style="text-align:center;font-size:12.5px;color:var(--muted);padding:26px 0 40px;line-height:1.9">云喜互联 · 个人独立技术服务 · 本站为技术服务站点，不销售域名与服务器资源<br><a href="about.html" style="color:var(--primary-dark)">关于我们与服务费</a></div>
 </body>
 </html>

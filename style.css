@@ -250,7 +250,17 @@
     .drawer-foot .checkout{width:100%;background:var(--grad);color:#fff;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:600;cursor:pointer}
 
     /* auth / login view */
-    .login-view{min-height:calc(100vh - 72px);display:none;align-items:center;justify-content:center;padding:48px 24px;background:linear-gradient(135deg,#e7f1ec,#f2ece2)}
+    .login-view{min-height:calc(100vh - 72px);display:none;flex-direction:column;gap:22px;align-items:center;justify-content:center;padding:48px 24px;background:linear-gradient(135deg,#e7f1ec,#f2ece2)}
+    .rs-box{background:#fff;border-radius:22px;box-shadow:var(--shadow);max-width:880px;width:100%;padding:24px 26px 20px}
+    .rs-head h3{font-size:17px;color:var(--primary-dark);margin-bottom:6px}
+    .rs-head p{font-size:13.4px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+    .rs-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+    .rs-form .field{margin-bottom:0}
+    .rs-form .submit{padding:12px 22px;border-radius:12px;white-space:nowrap}
+    .rs-form .form-hint{grid-column:1/-1}
+    .rs-foot{margin-top:12px;font-size:13px;color:var(--muted)}
+    .rs-foot a{color:var(--primary-dark);font-weight:600}
+    @media(max-width:860px){.rs-form{grid-template-columns:1fr}.rs-box{padding:20px}}
     .login-view.active{display:flex}
     .login-card{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:26px;box-shadow:var(--shadow);overflow:hidden;max-width:880px;width:100%}
     .login-side{background:var(--grad);color:#fff;padding:40px 34px;display:flex;flex-direction:column;justify-content:center;gap:16px}

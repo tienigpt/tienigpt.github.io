@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提交工单 | 云喜互联</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .ahead{padding:38px 0 4px;text-align:center}
+  .ahead h1{font-size:30px;color:var(--primary-dark)}
+  .ahead p{color:var(--muted);margin-top:8px;font-size:14.5px}
+  .block{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--shadow);padding:26px 28px;margin:20px 0}
+  .block h2{font-size:19px;color:var(--primary-dark);margin-bottom:12px}
+  .block p{font-size:14.2px;color:var(--muted);line-height:1.95}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13.4px;color:var(--ink);font-weight:600;margin-bottom:6px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;
+    font-size:14px;font-family:inherit;color:var(--ink);background:#fff;outline:none}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+  .field textarea{min-height:132px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .send{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;border:0;
+    padding:12px 26px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer}
+  .send[disabled]{opacity:.6;cursor:default}
+  .note{font-size:12.6px;color:var(--muted);margin-top:10px;line-height:1.85}
+  .okbox{display:none;margin-top:16px;padding:16px 18px;border-radius:14px;font-size:14px;line-height:1.9;
+    background:#ecf9f1;border:1px solid #bfe8cf;color:#1f7a45}
+  .okbox.show{display:block}
+  .okbox.bad{background:#fdf0ef;border-color:#f3c9c5;color:#a3352b}
+  .honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .foot{padding:26px 0 60px;text-align:center;font-size:12.6px;color:var(--muted);line-height:2}
+  @media(max-width:860px){
+    .ahead h1{font-size:24px}
+    .block{padding:18px}
+    .row2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="云喜互联">
+      <span>云喜互联</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="products.html">全部产品</a>
+      <a href="pay.html">扫码付款</a>
+      <a href="payments.html">收款方式</a>
+      <a href="about.html">关于我们</a>
+      <a class="active" href="tickets.html">提交工单</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="ahead">
+    <h1>提交工单</h1>
+    <p>本站不公开任何个人联系方式，所有咨询、下单、售后统一走工单</p>
+  </div>
+
+  <div class="block">
+    <form id="ticket" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="name">怎么称呼你</label>
+          <input id="name" name="name" maxlength="40" placeholder="例如：李先生 / 张经理" required>
+        </div>
+        <div class="field">
+          <label for="way">回复方式（微信/手机/邮箱，任填一个）</label>
+          <input id="way" name="way" maxlength="60" placeholder="只用于本工单回复" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="topic">问题类型</label>
+        <select id="topic" name="topic">
+          <option>咨询与报价</option>
+          <option>已下单，等开通</option>
+          <option>域名/主机配置协助</option>
+          <option>故障与售后</option>
+          <option>发票与对账</option>
+          <option>其他</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="detail">具体说明</label>
+        <textarea id="detail" name="detail" maxlength="2000" placeholder="请写清需求或问题；已付款的请附订单号（如 YX12345678）" required></textarea>
+      </div>
+
+      <div class="honeypot"><label>Website<input id="website" name="website" tabindex="-1"></label></div>
+
+      <button class="send" id="btn" type="submit">提交工单</button>
+      <div class="note">
+        工单只用于本次沟通：你填的回复方式仅保存在我们的工单记录里，不会出现在网页上、不会用于推广、也不会提供给第三方。
+        工作时间内一般 1 小时内回复，夜间最迟次日 9:00。
+      </div>
+      <div class="okbox" id="ok"></div>
+    </form>
+  </div>
+
+  <div class="block">
+    <h2>为什么只提供工单</h2>
+    <p>本站由个人独立提供技术服务，出于隐私保护，不在页面公开手机号、邮箱、微信等个人联系方式，也不使用第三方在线客服插件，避免访客数据被第三方收集。</p>
+    <p>工单提交后由本人处理，回复会直接发到你填写的联系方式上；如需开发票、签协议，也在工单里说明即可。</p>
+  </div>
+
+  <div class="foot">
+    云喜互联 · 个人独立技术服务 · 本站为技术服务站点，不销售域名与服务器资源<br>
+    <a href="about.html" style="color:var(--primary-dark)">关于我们与服务费</a>
+  </div>
+</main>
+
+<script>
+(function(){
+  const form = document.getElementById("ticket");
+  const btn = document.getElementById("btn");
+  const ok = document.getElementById("ok");
+
+  function show(msg, bad){
+    ok.textContent = msg;
+    ok.className = "okbox show" + (bad ? " bad" : "");
+  }
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const data = {
+      name: document.getElementById("name").value.trim(),
+      way: document.getElementById("way").value.trim(),
+      topic: document.getElementById("topic").value,
+      detail: document.getElementById("detail").value.trim(),
+      website: document.getElementById("website").value,
+      page: location.href
+    };
+    if(!data.name || data.way.length < 3 || data.detail.length < 5){
+      show("请把称呼、回复方式、具体说明填完整。", true);
+      return;
+    }
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = "提交中…";
+    try{
+      const r = await fetch("/api/ticket.js", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      const j = await r.json().catch(function(){ return {}; });
+      if(r.ok && j.ok){
+        show("工单已提交，编号 " + (j.no || "") + "。我们会通过你留下的方式回复。");
+        form.reset();
+      }else{
+        show(j.error || "提交失败，请稍后再试。", true);
+      }
+    }catch(err){
+      show("网络异常，提交失败。请稍后再试，或稍后刷新页面重试。", true);
+    }finally{
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+})();
+</script>
+</body>
+</html>

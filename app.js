@@ -41,12 +41,13 @@ var I18N = {
         "auth.login":"Login","auth.register":"Register","auth.name":"Name","auth.email":"Email / Account","auth.pass":"Password","auth.pass2":"Confirm Password","auth.submitLogin":"Login","auth.submitReg":"Create Account","auth.hintReg":"No account? Register now.","auth.hintLogin":"Already registered? Login.","auth.okLogin":"Welcome back! You are now logged in.","auth.okReg":"Account created! You are now logged in.",
         "login.sideTitle":"Welcome to Yunxi Internet","login.sideSub":"Manage your domains, hosting, email and orders in one account.","login.s1":"One account for all services","login.s2":"Order status and invoices online","login.s3":"Priority support by email",
         "login.remember":"Remember me","login.forgot":"Forgot password?",
+        "rs.title":"Sub-reseller login","rs.sub":"Use the reseller ID and password issued by HQ to manage pricing, customers and orders.","rs.acc":"Reseller ID / Login","rs.pass":"Password","rs.submit":"Open reseller panel","rs.need":"Enter your reseller ID and password.","rs.going":"Opening the official reseller panel — sign in there with the same account. Your reseller ID has been copied.","rs.note":"Not a reseller yet?","rs.apply":"Apply by ticket",
         "chat.name":"Yunxi AI Assistant","chat.online":"Online · typically replies instantly","chat.ph":"Type your message...",
         "chat.welcome":"Hi there! 👋 I'm the Yunxi AI assistant. How can I help you today?",
         "chat.quick1":"Check a domain","chat.quick2":"Pricing & plans","chat.quick3":"Contact human support",
         "chat.rep.domain":"You can enter a name in the search box above to check availability. For help with a specific TLD, tell me the extension.",
         "chat.rep.price":"Hosting starts from ¥39/month, shared email from ¥18/month, and single-domain SSL is free. Full plans are listed under Products.",
-        "chat.rep.human":"You can reach our team at tieniys@163.com, and we'll get back to you shortly.","chat.rep.default":"Thanks for your message! Our team will follow up shortly. You can also email tieniys@163.com."
+        "chat.rep.human":"Thanks, our team will reply soon via the message you left.","chat.rep.default":"Got your message. Our team will follow up shortly."
       },
       zh:{
         "nav.domains":"域名","nav.hosting":"主机","nav.email":"邮箱","nav.ssl":"SSL","nav.deals":"优惠","nav.login":"登录","nav.signup":"注册",
@@ -90,12 +91,13 @@ var I18N = {
         "auth.login":"登录","auth.register":"注册","auth.name":"昵称","auth.email":"邮箱 / 账号","auth.pass":"密码","auth.pass2":"确认密码","auth.submitLogin":"登录","auth.submitReg":"创建账号","auth.hintReg":"还没有账号？立即注册。","auth.hintLogin":"已有账号？去登录。","auth.okLogin":"欢迎回来！已登录。","auth.okReg":"账号已创建！已登录。",
         "login.sideTitle":"欢迎使用云喜互联","login.sideSub":"一个账号，集中管理域名、主机、邮箱与订单。","login.s1":"一个账号管理全部服务","login.s2":"订单状态与发票在线可查","login.s3":"邮件优先支持",
         "login.remember":"记住我","login.forgot":"忘记密码？",
+        "rs.title":"下级代理商登录","rs.sub":"用总部为你开通的代理编号与密码，进入代理商后台管理价格、客户与订单。","rs.acc":"代理编号 / 登录名","rs.pass":"密码","rs.submit":"进入代理后台","rs.need":"请填写代理编号和密码。","rs.going":"已新窗口打开官方代理后台，请用同一账号登录；代理编号已复制。","rs.note":"还没有代理资格？","rs.apply":"提交工单申请下级代理",
         "chat.name":"云喜 AI 助手","chat.online":"在线 · 通常即时回复","chat.ph":"请输入消息...",
         "chat.welcome":"您好！👋 我是云喜 AI 助手，请问需要什么帮助？",
         "chat.quick1":"查询域名","chat.quick2":"价格方案","chat.quick3":"联系人工客服",
         "chat.rep.domain":"您可以在上方搜索框输入名称查询是否可用；如需特定后缀，告诉我即可。",
         "chat.rep.price":"主机 ¥39/月起，企业邮箱 ¥18/月起，单域名 SSL 免费，完整方案见产品区。",
-        "chat.rep.human":"您可发送邮件至 tieniys@163.com，我们会尽快回复。","chat.rep.default":"已收到您的消息，客服将稍后跟进；也可发送邮件至 tieniys@163.com。"
+        "chat.rep.human":"已收到，我们会尽快通过您留下的联系方式回复。","chat.rep.default":"已收到您的消息，客服将稍后跟进。"
       }
     };
 
@@ -187,7 +189,7 @@ var I18N = {
       {q:{en:"How do I check if a domain is available?",zh:"怎么查询域名是否可用？"}, a:{en:"Type a name in the search box on the home page; we will show available extensions and prices.",zh:"在首页搜索框输入名称，即可查看可用后缀与价格。"}},
       {q:{en:"Can I transfer my existing domain here?",zh:"已有的域名可以转入吗？"}, a:{en:"Yes, one-click transfer is supported for most registrars; DNS management is included.",zh:"可以，支持多数平台一键转入，并含 DNS 解析管理。"}},
       {q:{en:"Is the SSL certificate really free?",zh:"SSL 证书真的免费吗？"}, a:{en:"Single-domain SSL is free with web orders; wildcard and advanced options are paid plans.",zh:"单域名证书随建站订单免费；通配符及高级证书为付费方案。"}},
-      {q:{en:"How do I get support?",zh:"遇到问题如何联系客服？"}, a:{en:"Use the online AI assistant for instant answers, or email tieniys@163.com and we follow up shortly.",zh:"可先用在线 AI 助手即时咨询，或发邮件至 tieniys@163.com，我们会尽快跟进。"}}
+      {q:{en:"How do I get support?",zh:"遇到问题如何联系客服？"}, a:{en:"Use the online AI assistant for instant answers, or leave a message and we follow up shortly.",zh:"可先用在线 AI 助手即时咨询，或留下留言，我们会尽快跟进。"}}
     ];
 
     var lang="zh";
@@ -294,7 +296,7 @@ var I18N = {
         el.innerHTML='<div class="left"><b>'+c.off+'</b><span>'+c.offLabel[lang]+'</span></div><div class="body"><h3>'+c.title[lang]+'</h3><p>'+c.desc[lang]+' · '+c.expiry[lang]+'</p><span class="code"><code>'+c.code+'</code></span></div><button class="claim">'+t("coupon.claim")+'</button>';
         box.appendChild(el);
       });
-      box.querySelectorAll(".claim").forEach(function(btn){btn.onclick=function(){window.location.href="mailto:tieniys@163.com?subject=%E5%92%A8%E8%AF%A2%E4%BC%98%E6%83%A0";};});
+      box.querySelectorAll(".claim").forEach(function(btn){btn.onclick=function(){window.location.href="tickets.html";};});
     }
 
     // ===== views =====
@@ -381,6 +383,24 @@ var I18N = {
 
     // ===== auth =====
     var authMode="login";
+
+    window.resellerLogin = function(e){
+      if(e) e.preventDefault();
+      var acc = document.getElementById("rsAcc").value.trim();
+      var pw = document.getElementById("rsPass").value;
+      var hint = document.getElementById("rsHint");
+      if(!acc || !pw){
+        hint.style.color = "#c0392b";
+        hint.textContent = t("rs.need");
+        return false;
+      }
+      hint.style.color = "";
+      hint.textContent = t("rs.going");
+      try { navigator.clipboard.writeText(acc); } catch(err) {}
+      window.open("https://cnlogin.resellerclub.com/servlet/AuthServlet", "_blank", "noopener");
+      return false;
+    };
+
     function switchAuth(mode){
       authMode=mode;
       var isReg=mode==="register";
@@ -406,7 +426,7 @@ var I18N = {
     function fallbackMailto(name,email,msg){
       var subject="咨询 - "+name;
       var body="联系邮箱："+email+"\n\n留言内容：\n"+msg;
-      window.location.href="mailto:tieniys@163.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+      window.location.href="tickets.html";
     }
     function submitContact(ev){
       ev.preventDefault();
