@@ -66,9 +66,7 @@
 
     <div class="pay-grid">
       <!-- ============ 左：下单表单 ============ -->
-      <form class="card" id="orderForm" name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="order">
-        <p hidden><label>不要填写：<input name="bot-field"></label></p>
+      <form class="card" id="orderForm" onsubmit="return false">
         <h2>1. 选择你要买的服务</h2>
 
         <div class="field">
@@ -353,21 +351,34 @@
     const email = ($("#contactEmail").value||"").trim();
     if(!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ alert("请填写一个能收到开通信息的邮箱"); $("#contactEmail").focus(); return; }
 
-    $("#fOrderNo").value = $("#orderNo").textContent.replace("订单号 ","");
-    const body = new URLSearchParams(new FormData($("#orderForm")));
-    body.set("contact", email);
-    body.set("note", ($("#note").value||"") + " | 微信/手机:" + ($("#contactPhone").value||"-"));
+    const no = $("#orderNo").textContent.replace("订单号 ","");
+    $("#fOrderNo").value = no;
+    const txt = [
+      "【云喜互联下单】",
+      "订单号：" + no,
+      "产品：" + it.name,
+      "金额：" + money(it.amount),
+      "邮箱：" + email,
+      "微信/手机：" + ($("#contactPhone").value||"(未填)"),
+      "备注：" + ($("#note").value||"无")
+    ].join("\n");
 
-    try{
-      await fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:body.toString()});
-      $("#okBox").className = "ok-box show";
-      $("#okBox").innerHTML = `订单已收到：<b>${$("#fOrderNo").value}</b>，金额 <b>${money(it.amount)}</b>。<br>我们核对到账后 10 分钟内开通，开通信息发到 ${email}。`;
-      $("#btnPayDone").textContent = "已提交 ✓";
-      $("#btnPayDone").disabled = true;
-    }catch(e){
-      $("#okBox").className = "ok-box show";
-      $("#okBox").innerHTML = `提交没成功，请点「复制订单信息」发给客服，或邮件到 tieniys@163.com。订单号：<b>${$("#fOrderNo").value}</b>`;
+    let copied = false;
+    try{ await navigator.clipboard.writeText(txt); copied = true; }catch(e){}
+    if(!copied){
+      const ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); copied = true; }catch(e){}
+      ta.remove();
     }
+
+    const mail = "mailto:tieniys@163.com?subject=" + encodeURIComponent("下单 " + no + " " + money(it.amount)) + "&body=" + encodeURIComponent(txt);
+    $("#okBox").className = "ok-box show";
+    $("#okBox").innerHTML =
+      (copied ? "订单信息已复制 ✓ " : "") +
+      `订单号 <b>${no}</b>，金额 <b>${money(it.amount)}</b>。<br>` +
+      `① 支付宝付款时在备注里填这个订单号；<br>② 把复制的订单信息发给客服，或 <a href="${mail}" style="color:var(--primary-dark);text-decoration:underline">点这里发邮件给客服</a>；<br>③ 核对到账后 10 分钟内开通，信息发到 ${email}。`;
+    $("#btnPayDone").textContent = "订单信息已复制";
   });
 
   load();
