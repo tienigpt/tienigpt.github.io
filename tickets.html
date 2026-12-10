@@ -147,14 +147,15 @@
     const label = btn.textContent;
     btn.textContent = "提交中…";
     try{
-      const r = await fetch("/api/ticket.js", {
+      let r = await fetch("/api/ticket", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
+      if(r.status === 404){ r = await fetch("/api/ticket.js", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(data) }); }
       const j = await r.json().catch(function(){ return {}; });
       if(r.ok && j.ok){
-        show("工单已提交，编号 " + (j.no || "") + "。我们会通过你留下的方式回复。");
+        show("已受理，工单号 " + (j.no || "") + "。处理结果会发到你填写的联系方式上，一般 1 个工作日内回复。");
         form.reset();
       }else{
         show(j.error || "提交失败，请稍后再试。", true);
