@@ -24,9 +24,12 @@ jobs:
         run: |
           git config user.name "price-bot"
           git config user.email "actions@users.noreply.github.com"
-          if git diff --quiet -- products.json; then
+          chg=$(git diff -U0 -- products.json | grep -E '^[+-][^+-]' | grep -v 'synced_at' | head -5)
+          if [ -z "$chg" ]; then
+            git checkout -- products.json
             echo "价格无变化，跳过提交"
           else
+            echo "检测到价格变化："; echo "$chg"
             git add products.json
             git commit -m "chore: 同步代理商产品价格 $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
