@@ -1,0 +1,305 @@
+/* =========================================================
+   天幕漫剧 · 页面逻辑
+   ========================================================= */
+(function () {
+  "use strict";
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  /* ---------- 小工具 ---------- */
+  const money = (n) => (n >= 1000 ? (n / 100).toFixed(1) + " 万" : n.toFixed(1) + " 万");
+  const pad = (i) => String(i + 1).padStart(2, "0");
+  const fmtDur = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  const byId = (id) => WORKS.find((w) => w.id === id) || WORKS[0];
+
+  function toast(msg) {
+    let t = $(".toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.className = "toast";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    requestAnimationFrame(() => t.classList.add("show"));
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  /* ---------- 导航高亮 ---------- */
+  function markNav() {
+    const page = document.body.dataset.page;
+    $$(".nav a").forEach((a) => {
+      if (a.dataset.nav === page) a.classList.add("active");
+    });
+  }
+
+  /* ---------- 卡片模板 ---------- */
+  function cardHTML(w) {
+    const tags = w.tags.slice(0, 2).map((t) => `<span class="tag">${t}</span>`).join("");
+    return `
+      <a class="card" href="work.html?id=${w.id}">
+        <div class="card-poster">
+          ${w.new ? '<span class="card-badge">NEW</span>' : ""}
+          <span class="card-score">${w.score.toFixed(1)}</span>
+          <img src="${w.cover}" alt="${w.title} 海报" loading="lazy">
+          <div class="card-caption">
+            <h3>${w.title}</h3>
+            <p>${w.status} · ${w.tags[0]}</p>
+          </div>
+          <div class="card-hover"><span>进入剧目 →</span><span>${w.eps.length} 集</span></div>
+        </div>
+        <div class="card-body">
+          <p>${w.cat} · ${w.score.toFixed(1)} 分 · ${w.eps.length} 集</p>
+        </div>
+      </a>`;
+  }
+
+  function rankHTML(w, i) {
+    return `
+      <a class="rank-item" href="work.html?id=${w.id}">
+        <span class="rank-no">${pad(i)}</span>
+        <span class="rank-thumb"><img src="${w.cover}" alt="${w.title}" loading="lazy"></span>
+        <span class="rank-info">
+          <h3>${w.title}</h3>
+          <p>${w.line}</p>
+          <span class="rank-tags">
+            <span class="tag tag-hot">${money(w.heat)} 热度</span>
+            ${w.tags.slice(0, 2).map((t) => `<span class="tag">${t}</span>`).join("")}
+          </span>
+        </span>
+      </a>`;
+  }
+
+  /* ---------- 首页 ---------- */
+  function initHome() {
+    const ranked = [...WORKS].sort((a, b) => b.heat - a.heat).slice(0, 6);
+    const rankBox = $("#rankList");
+    if (rankBox) rankBox.innerHTML = ranked.map(rankHTML).join("");
+
+    const newest = [...WORKS].sort((a, b) => (b.new ? 1 : 0) - (a.new ? 1 : 0) || b.year - a.year).slice(0, 4);
+    const newBox = $("#newGrid");
+    if (newBox) newBox.innerHTML = newest.map(cardHTML).join("");
+
+    const feat = WORKS.filter((w) => w.featured).slice(0, 4);
+    const featBox = $("#featGrid");
+    if (featBox) featBox.innerHTML = feat.map(cardHTML).join("");
+
+    // 首屏主推
+    const hero = byId((location.hash || "").replace("#", "")) || WORKS[0];
+    const setTxt = (id, v) => { const el = $("#" + id); if (el) el.textContent = v; };
+    setTxt("heroKicker", hero.cat + " · " + hero.year + " · " + hero.status);
+    setTxt("heroLine", hero.line);
+    const heroLink = $("#heroPlay");
+    if (heroLink) heroLink.href = "watch.html?id=" + hero.id + "&ep=1";
+    const heroInfo = $("#heroInfo");
+    if (heroInfo) heroInfo.href = "work.html?id=" + hero.id;
+
+    setTxt("statWorks", WORKS.length);
+    setTxt("statEps", WORKS.reduce((n, w) => n + w.eps.length, 0));
+    setTxt("statScore", (WORKS.reduce((n, w) => n + w.score, 0) / WORKS.length).toFixed(1));
+  }
+
+  /* ---------- 作品墙 ---------- */
+  function initWorks() {
+    const grid = $("#worksGrid");
+    const count = $("#resultCount");
+    if (!grid) return;
+
+    const params = new URLSearchParams(location.search);
+    let cat = params.get("cat") || "全部";
+    let q = params.get("q") || "";
+
+    const chips = $("#catChips");
+    if (chips) {
+      chips.innerHTML = CATS.map(
+        (c) => `<button class="chip${c === cat ? " on" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+      chips.addEventListener("click", (e) => {
+        const b = e.target.closest(".chip");
+        if (!b) return;
+        cat = b.dataset.cat;
+        $$(".chip", chips).forEach((x) => x.classList.toggle("on", x === b));
+        render();
+      });
+    }
+
+    const input = $("#worksSearch");
+    if (input) {
+      input.value = q;
+      input.addEventListener("input", () => { q = input.value.trim(); render(); });
+    }
+
+    function render() {
+      const list = WORKS.filter((w) => {
+        const okCat = cat === "全部" || w.cat === cat || w.tags.includes(cat);
+        const key = q.toLowerCase();
+        const okQ = !key || (w.title + w.en + w.tags.join("") + w.desc).toLowerCase().includes(key);
+        return okCat && okQ;
+      });
+      grid.innerHTML = list.length
+        ? list.map(cardHTML).join("")
+        : `<div class="empty">没有找到匹配的剧目，换个关键词试试。</div>`;
+      if (count) count.textContent = `共 ${list.length} 部作品`;
+    }
+    render();
+  }
+
+  /* ---------- 剧目详情 ---------- */
+  function initWork() {
+    const root = $("#workRoot");
+    if (!root) return;
+    const id = new URLSearchParams(location.search).get("id");
+    const w = byId(id);
+    document.title = `${w.title} · 天幕漫剧`;
+
+    root.innerHTML = `
+      <div class="detail-bg"><img src="${w.cover}" alt=""></div>
+      <div class="wrap detail-inner">
+        <div class="detail-poster"><img src="${w.cover}" alt="${w.title}"></div>
+        <div class="detail-main">
+          <h1>${w.title}</h1>
+          <div class="detail-en">${w.en}</div>
+          <p class="detail-line">${w.line}</p>
+          <div class="detail-tags">${w.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="detail-meta">
+            <span><b>${w.score.toFixed(1)}</b> 评分</span>
+            <span><b>${money(w.heat)}</b> 热度</span>
+            <span><b>${w.year}</b> 年份</span>
+            <span><b>${w.eps.length}</b> 集</span>
+            <span><b>${w.status}</b></span>
+            <span><b>竖屏 1080×1920</b> · 单集 90–150 秒</span>
+          </div>
+          <p class="detail-desc">${w.desc}</p>
+          <div class="detail-actions">
+            <a class="btn btn-primary" href="watch.html?id=${w.id}&ep=1">▶ 从第 1 集开始</a>
+            <a class="btn btn-ghost" href="works.html">返回作品墙</a>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- 角色 + 分集（详情页下半） ---------- */
+  function initWorkExtra() {
+    const charBox = $("#charList");
+    const epBox = $("#epList");
+    if (!charBox && !epBox) return;
+    const w = byId(new URLSearchParams(location.search).get("id"));
+
+    if (charBox) {
+      charBox.innerHTML = w.chars
+        .map(
+          (c) => `<div class="char"><b>${c.name}</b><i>${c.role}</i><p>${c.desc}</p></div>`
+        )
+        .join("");
+    }
+    if (epBox) {
+      epBox.innerHTML = w.eps
+        .map(
+          (e, i) => `<a class="ep" href="watch.html?id=${w.id}&ep=${i + 1}">
+            <span class="ep-no">${pad(i)}</span>
+            <span class="ep-txt"><b>${e[0]}</b><span>${fmtDur(e[1])}</span></span>
+          </a>`
+        )
+        .join("");
+    }
+
+    // 相关推荐
+    const rel = $("#relatedGrid");
+    if (rel) {
+      rel.innerHTML = WORKS.filter((x) => x.id !== w.id && x.cat === w.cat)
+        .concat(WORKS.filter((x) => x.id !== w.id && x.cat !== w.cat))
+        .slice(0, 4)
+        .map(cardHTML)
+        .join("");
+    }
+  }
+
+  /* ---------- 播放页 ---------- */
+  function initWatch() {
+    const root = $("#watchRoot");
+    if (!root) return;
+    const p = new URLSearchParams(location.search);
+    const w = byId(p.get("id"));
+    let ep = parseInt(p.get("ep") || "1", 10);
+    if (!ep || ep < 1) ep = 1;
+    if (ep > w.eps.length) ep = w.eps.length;
+    const cur = w.eps[ep - 1];
+    const total = w.eps.reduce((n, e) => n + e[1], 0);
+    document.title = `${w.title} 第 ${ep} 集 · ${cur[0]}`;
+
+    $("#wtTitle").textContent = `${w.title}`;
+    $("#wtSub").textContent = `第 ${ep} 集 · ${cur[0]} · ${fmtDur(cur[1])} · 全 ${w.eps.length} 集`;
+
+    const img = $("#playerImg");
+    if (img) img.src = w.cover;
+
+    $("#sideEps").innerHTML = w.eps
+      .map(
+        (e, i) => `<a class="ep${i + 1 === ep ? " on" : ""}" href="watch.html?id=${w.id}&ep=${i + 1}">
+          <span class="ep-no">${pad(i)}</span>
+          <span class="ep-txt"><b>${e[0]}</b><span>${fmtDur(e[1])}</span></span>
+        </a>`
+      )
+      .join("");
+
+    const prev = $("#epPrev");
+    const next = $("#epNext");
+    if (prev) {
+      if (ep > 1) { prev.href = `watch.html?id=${w.id}&ep=${ep - 1}`; prev.textContent = "← 上一集"; }
+      else { prev.removeAttribute("href"); prev.textContent = "已是第一集"; prev.style.opacity = ".5"; }
+    }
+    if (next) {
+      if (ep < w.eps.length) { next.href = `watch.html?id=${w.id}&ep=${ep + 1}`; next.textContent = "下一集 →"; }
+      else { next.removeAttribute("href"); next.textContent = "已是最新一集"; next.style.opacity = ".5"; }
+    }
+
+    $("#watchDesc").textContent = w.desc;
+
+    const bar = $("#progressFill");
+    const time = $("#timeLabel");
+    if (bar && time) {
+      time.textContent = `00:00 / ${fmtDur(cur[1])}　·　全剧约 ${Math.round(total / 60)} 分钟`;
+    }
+
+    const play = $("#playBtn");
+    if (play) {
+      play.addEventListener("click", () => {
+        toast("演示站：正片视频源尚未接入，这里是播放占位。");
+        if (bar) {
+          bar.style.transition = "width 2.4s linear";
+          bar.style.width = "38%";
+          if (time) time.textContent = `00:34 / ${fmtDur(cur[1])}　·　全剧约 ${Math.round(total / 60)} 分钟`;
+        }
+      });
+    }
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot() {
+    markNav();
+    const page = document.body.dataset.page;
+    if (page === "home") initHome();
+    if (page === "works") initWorks();
+    if (page === "work") { initWork(); initWorkExtra(); }
+    if (page === "watch") initWatch();
+
+    // 全站搜索框回车跳作品墙
+    const gs = $("#globalSearch");
+    if (gs) {
+      gs.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          location.href = "works.html?q=" + encodeURIComponent(gs.value.trim());
+        }
+      });
+    }
+    const year = $("#year");
+    if (year) year.textContent = new Date().getFullYear();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
