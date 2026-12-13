@@ -331,6 +331,7 @@
     const startAt = 0;
     if (v) {
       v.poster = `assets/img/vp-${w.id}.jpg`;
+      if (clip.dur <= 10) { v.loop = true; }
       v.src = clip.src;
       const seek = () => {
         try { if (v.duration && startAt > 0 && startAt < v.duration - 3) v.currentTime = startAt; } catch (e) {}

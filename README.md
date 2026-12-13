@@ -25,7 +25,8 @@ assets/img/     主视觉与海报
 播放页使用原生 `<video>` + 站内自托管片段，每部剧对应 `assets/video/<剧 id>.mp4`：
 
 - 编码 H.264 + AAC，`-movflags +faststart`，支持边下边播与拖动进度
-- 播放封面为 `assets/img/vp-<剧 id>.jpg`（从视频抽帧，16:9，和播放器同比例不黑边）
+- 片段已转成 9:16 竖屏（原片居中 + 模糊背景铺满），播放器为竖屏画框，桌面按屏高缩放、手机全宽
+- 播放封面为 `assets/img/vp-<剧 id>.jpg`（从竖屏片段抽帧，9:16）
 - 片源与署名集中在 `assets/data.js` 的 `CLIPS`，换片只改这里
 - 当前片段来自 CC BY 3.0 的开源电影（Sintel / Big Buck Bunny）与公共测试素材，仅作演示，替换为正片后请在 about 页更新署名
 
