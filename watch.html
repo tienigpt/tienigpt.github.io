@@ -51,25 +51,21 @@
   <div class="watch-layout">
     <div>
       <div class="player">
-        <img class="player-img" id="playerImg" src="assets/img/hero-1200.webp" alt="">
-        <div class="player-veil"></div>
-        <span class="badge-demo">演示占位 · 正片未接入</span>
-        <div class="player-center">
+        <video class="player-video" id="playerVideo" playsinline preload="metadata" controls></video>
+        <div class="player-center" id="playerCenter">
           <button class="play-btn" id="playBtn" aria-label="播放">
             <svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5L8 5.5z" fill="#f6efe3"/></svg>
           </button>
         </div>
-        <div class="player-bar">
-          <span class="time" id="timeLabel">00:00 / 01:30</span>
-          <span class="progress"><i id="progressFill"></i></span>
-          <span class="time">1080P</span>
-        </div>
+        <span class="badge-demo" id="clipBadge">演示片段 · 开源素材</span>
       </div>
 
       <div class="watch-title">
         <h1 id="wtTitle">剧名</h1>
         <p id="wtSub">第 1 集</p>
       </div>
+
+      <p class="clip-credit" id="clipCredit"></p>
 
       <div class="ep-nav">
         <a id="epPrev" href="#">← 上一集</a>

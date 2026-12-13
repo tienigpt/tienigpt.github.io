@@ -112,7 +112,17 @@
     </div>
 
     <div class="note">
-      说明：本站为「天幕漫剧」品牌演示站，站内 8 部剧目、评分、热度、角色与分集内容均为示例数据，用于展示站点结构与视觉风格；播放器为正片接入前的占位组件。正式上线时把剧目数据替换为真实内容、把播放器换成视频源即可。
+      说明：本站为「天幕漫剧」品牌演示站，站内 8 部剧目、评分、热度、角色与分集内容均为示例数据，用于展示站点结构与视觉风格。
+    </div>
+
+    <div class="note" style="margin-top:14px">
+      <b style="color:#e8dcc6">播放片段与版权</b><br>
+      为了让播放链路真实可用，每部剧的播放页接入了一段<b>站内自托管的开源片段</b>（H.264 编码、已开启 faststart，支持边下边播与拖动），并非本站自制正片。来源与许可：
+      <br>· Sintel、Big Buck Bunny —— Blender Foundation，CC BY 3.0（署名使用，允许再分发）
+      <br>· Oceans —— Video.js 官方示例素材
+      <br>· Jellyfish —— test-videos.co.uk 公开测试片
+      <br>· Flower —— MDN 文档 CC0 视频
+      <br>替换为正片时：把 <code style="color:#e2ac5b">assets/video/</code> 下的同名 mp4 换成自己的成片，或在 <code style="color:#e2ac5b">assets/data.js</code> 的 CLIPS 里改 src 即可，页面无需改动。
     </div>
   </section>
 </main>

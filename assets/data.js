@@ -12,6 +12,23 @@ const SITE = {
   repo: "https://github.com/tienigpt/tienigpt.github.io"
 };
 
+/* 站内自托管的概念片源（已转码为 H.264 + faststart，支持边下边播与拖动）
+   片段取自可免费公开使用的开源电影，仅作概念片段演示，正式正片待制作：
+   - Sintel / Big Buck Bunny：Blender Foundation，CC BY 3.0
+   - Jellyfish：test-videos.co.uk 公开测试片
+   - Oceans：Video.js 示例素材
+   - Flower：MDN CC0 视频 */
+const CLIPS = {
+  changye: { src: "assets/video/changye.mp4", dur: 26, name: "雪夜提灯", credit: "Sintel 片段 · Blender Foundation · CC BY 3.0" },
+  changan: { src: "assets/video/changan.mp4", dur: 26, name: "城楼风雪", credit: "Sintel 片段 · Blender Foundation · CC BY 3.0" },
+  shihai:  { src: "assets/video/shihai.mp4",  dur: 24, name: "林间异兽", credit: "Big Buck Bunny 片段 · Blender Foundation · CC BY 3.0" },
+  cyber:   { src: "assets/video/cyber.mp4",   dur: 10, name: "霓虹深渊", credit: "Jellyfish · test-videos.co.uk" },
+  letters: { src: "assets/video/letters.mp4", dur: 23, name: "海上来信", credit: "Oceans · Video.js 示例素材" },
+  duhun:   { src: "assets/video/duhun.mp4",   dur: 5,  name: "一花一魂", credit: "Flower · MDN CC0" },
+  mecha:   { src: "assets/video/mecha.mp4",   dur: 22, name: "机械森林", credit: "Big Buck Bunny 片段 · Blender Foundation · CC BY 3.0" },
+  subway:  { src: "assets/video/subway.mp4",  dur: 23, name: "末班海面", credit: "Oceans · Video.js 示例素材" }
+};
+
 /* 每部剧：id / 标题 / 英文名 / 分类 / 年份 / 状态 / 评分 / 热度 / 简介 / 标签 / 角色 / 分集 */
 const WORKS = [
   {

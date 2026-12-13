@@ -469,3 +469,13 @@ button{font-family:inherit;cursor:pointer;}
 .follow-btn{font-size:13.5px;}
 .follow-btn.on{color:var(--gold);border-color:rgba(226,172,91,.6);background:rgba(226,172,91,.12);}
 .follow-btn:hover{transform:translateY(-2px);}
+
+/* 播放器（真实 video） */
+.player{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid rgba(226,172,91,.18);}
+.player-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block;}
+.player-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.player-center .play-btn{pointer-events:auto;}
+.badge-demo{position:absolute;top:12px;left:12px;z-index:3;background:rgba(8,9,12,.72);border:1px solid rgba(226,172,91,.32);
+  color:#e8dcc6;font-size:11px;letter-spacing:.06em;padding:4px 9px;border-radius:6px;backdrop-filter:blur(6px);}
+.clip-credit{font-size:11.5px;line-height:1.7;color:#6f6a62;margin-top:-6px;}
+@media (max-width:700px){.player{aspect-ratio:16/10;border-radius:10px;}}

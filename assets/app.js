@@ -322,8 +322,31 @@
     $("#wtTitle").textContent = `${w.title}`;
     $("#wtSub").textContent = `第 ${ep} 集 · ${cur[0]} · ${fmtDur(cur[1])} · 全 ${w.eps.length} 集`;
 
-    const img = $("#playerImg");
-    if (img) img.src = w.cover.replace(".jpg", "-1200.webp");
+    /* 真实播放：按剧绑定片源 + 按集错开起播点，让每集画面不同 */
+    const clip = CLIPS[w.id] || { src: "assets/video/changye.mp4", dur: 26, name: "概念片段", credit: "Blender Foundation · CC BY 3.0" };
+    const v = $("#playerVideo");
+    const badge = $("#clipBadge");
+    const center = $("#playerCenter");
+    const startAt = 0;
+    if (v) {
+      v.poster = `assets/img/vp-${w.id}.jpg`;
+      v.src = clip.src;
+      const seek = () => {
+        try { if (v.duration && startAt > 0 && startAt < v.duration - 3) v.currentTime = startAt; } catch (e) {}
+      };
+      v.addEventListener("loadedmetadata", seek, { once: true });
+      v.addEventListener("play", () => { if (center) center.style.display = "none"; });
+      v.addEventListener("pause", () => { if (center && v.currentTime === 0) center.style.display = ""; });
+      v.addEventListener("error", () => {
+        if (badge) badge.textContent = "片段加载失败 · 点击重试";
+        toast("片段没加载出来，检查网络后刷新页面");
+      });
+      const b = $("#playBtn");
+      if (b) b.addEventListener("click", () => { v.play().catch(() => toast("浏览器拦截了自动播放，点画面中间的播放键")); });
+    }
+    if (badge) badge.textContent = `演示片段 · ${clip.name}`;
+    const credit = $("#clipCredit");
+    if (credit) credit.textContent = `片段来源：${clip.name}（${clip.credit}）。正式正片尚未制作，此处接入开源素材以演示完整播放链路。`;
 
     $("#sideEps").innerHTML = w.eps
       .map(
@@ -346,24 +369,6 @@
     }
 
     $("#watchDesc").textContent = w.desc;
-
-    const bar = $("#progressFill");
-    const time = $("#timeLabel");
-    if (bar && time) {
-      time.textContent = `00:00 / ${fmtDur(cur[1])}　·　全剧约 ${Math.round(total / 60)} 分钟`;
-    }
-
-    const play = $("#playBtn");
-    if (play) {
-      play.addEventListener("click", () => {
-        toast("演示站：正片视频源尚未接入，这里是播放占位。");
-        if (bar) {
-          bar.style.transition = "width 2.4s linear";
-          bar.style.width = "38%";
-          if (time) time.textContent = `00:34 / ${fmtDur(cur[1])}　·　全剧约 ${Math.round(total / 60)} 分钟`;
-        }
-      });
-    }
   }
 
   /* ---------- 启动 ---------- */

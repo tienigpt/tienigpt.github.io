@@ -20,9 +20,19 @@ assets/img/     主视觉与海报
 
 剧目全部在 `assets/data.js` 的 `WORKS` 数组里，新增一部就复制一个对象改字段。播放器目前是占位组件，接入真实视频时把 `watch.html` 的 `.player` 换成 `<video>` 即可。
 
+## 播放器（已接入真实视频）
+
+播放页使用原生 `<video>` + 站内自托管片段，每部剧对应 `assets/video/<剧 id>.mp4`：
+
+- 编码 H.264 + AAC，`-movflags +faststart`，支持边下边播与拖动进度
+- 播放封面为 `assets/img/vp-<剧 id>.jpg`（从视频抽帧，16:9，和播放器同比例不黑边）
+- 片源与署名集中在 `assets/data.js` 的 `CLIPS`，换片只改这里
+- 当前片段来自 CC BY 3.0 的开源电影（Sintel / Big Buck Bunny）与公共测试素材，仅作演示，替换为正片后请在 about 页更新署名
+
 ## 已实现的前端能力
 
 - 作品墙：题材筛选 + 关键词搜索 + 排序（热度 / 评分 / 最新）
+- 播放：真实视频播放（自托管 mp4，原生控件，支持拖动与全屏）
 - 追剧：详情页「＋ 追剧」写入 localStorage，首页自动出现「我的追剧」区块，卡片显示已追标记
 - 图片：每张海报提供 640 / 1200 两档 WebP，`<picture>` 按屏幕宽度选档
 - SEO：canonical / og:url / twitter card，首页与作品墙带 JSON-LD，详情页运行时注入 TVSeries 结构化数据
