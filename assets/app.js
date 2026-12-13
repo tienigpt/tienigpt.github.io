@@ -319,8 +319,9 @@
     const total = w.eps.reduce((n, e) => n + e[1], 0);
     document.title = `${w.title} 第 ${ep} 集 · ${cur[0]}`;
 
+    const clip0 = CLIPS[w.id] || { dur: 26 };
     $("#wtTitle").textContent = `${w.title}`;
-    $("#wtSub").textContent = `第 ${ep} 集 · ${cur[0]} · ${fmtDur(cur[1])} · 全 ${w.eps.length} 集`;
+    $("#wtSub").textContent = `第 ${ep} 集 · ${cur[0]} · 本集片段 ${fmtDur(clip0.dur)} · 全 ${w.eps.length} 集`;
 
     /* 真实播放：按剧绑定片源 + 按集错开起播点，让每集画面不同 */
     const clip = CLIPS[w.id] || { src: "assets/video/changye.mp4", dur: 26, name: "概念片段", credit: "Blender Foundation · CC BY 3.0" };
