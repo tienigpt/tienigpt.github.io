@@ -22,6 +22,25 @@
     </picture>`;
   }
 
+  /* ---------- 追剧（localStorage） ---------- */
+  const FKEY = "tieni.follow.v1";
+  function getFollow() {
+    try { return JSON.parse(localStorage.getItem(FKEY) || "[]"); } catch (e) { return []; }
+  }
+  function isFollowed(id) { return getFollow().indexOf(id) >= 0; }
+  function toggleFollow(id) {
+    const list = getFollow();
+    const i = list.indexOf(id);
+    if (i >= 0) list.splice(i, 1); else list.unshift(id);
+    localStorage.setItem(FKEY, JSON.stringify(list.slice(0, 40)));
+    return i < 0;
+  }
+  function followLabel(btn, on) {
+    btn.classList.toggle("on", on);
+    btn.innerHTML = on ? "✓ 已追剧" : "＋ 追剧";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+
   function toast(msg) {
     let t = $(".toast");
     if (!t) {
@@ -50,6 +69,7 @@
       <a class="card" href="work.html?id=${w.id}">
         <div class="card-poster">
           ${w.new ? '<span class="card-badge">NEW</span>' : ""}
+          ${isFollowed(w.id) ? '<span class="card-follow">已追</span>' : ""}
           <span class="card-score">${w.score.toFixed(1)}</span>
           ${pic(w.cover, w.title + " 海报", "(max-width:640px) 46vw, (max-width:1080px) 30vw, 280px")}
           <div class="card-caption">
@@ -103,6 +123,19 @@
     if (heroLink) heroLink.href = "watch.html?id=" + hero.id + "&ep=1";
     const heroInfo = $("#heroInfo");
     if (heroInfo) heroInfo.href = "work.html?id=" + hero.id;
+
+    // 我的追剧
+    const fBox = $("#followGrid");
+    const fSec = $("#followSection");
+    if (fBox && fSec) {
+      const followed = getFollow().map((id) => WORKS.find((w) => w.id === id)).filter(Boolean);
+      if (followed.length) {
+        fBox.innerHTML = followed.map(cardHTML).join("");
+        fSec.hidden = false;
+      } else {
+        fSec.hidden = true;
+      }
+    }
 
     setTxt("statWorks", WORKS.length);
     setTxt("statEps", WORKS.reduce((n, w) => n + w.eps.length, 0));
@@ -219,10 +252,22 @@
           <p class="detail-desc">${w.desc}</p>
           <div class="detail-actions">
             <a class="btn btn-primary" href="watch.html?id=${w.id}&ep=1">▶ 从第 1 集开始</a>
+            <button class="btn btn-ghost follow-btn" id="followBtn">＋ 追剧</button>
             <a class="btn btn-ghost" href="works.html">返回作品墙</a>
           </div>
         </div>
       </div>`;
+  }
+
+  function bindFollowBtn(workId) {
+    const btn = $("#followBtn");
+    if (!btn) return;
+    followLabel(btn, isFollowed(workId));
+    btn.addEventListener("click", () => {
+      const on = toggleFollow(workId);
+      followLabel(btn, on);
+      toast(on ? "已加入追剧，更新时记得回来看看" : "已取消追剧");
+    });
   }
 
   /* ---------- 角色 + 分集（详情页下半） ---------- */
@@ -327,7 +372,12 @@
     const page = document.body.dataset.page;
     if (page === "home") initHome();
     if (page === "works") initWorks();
-    if (page === "work") { initWork(); initWorkExtra(); }
+    if (page === "work") {
+      initWork();
+      initWorkExtra();
+      const wid = new URLSearchParams(location.search).get("id");
+      bindFollowBtn(wid);
+    }
     if (page === "watch") initWatch();
 
     // 全站搜索框回车跳作品墙

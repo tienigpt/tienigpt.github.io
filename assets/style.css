@@ -458,3 +458,14 @@ button{font-family:inherit;cursor:pointer;}
 /* 响应式图片容器 */
 .card-poster picture,.rank-thumb picture,.detail-poster picture,.player picture,.studio-band picture,.about-img picture{display:block;width:100%;height:100%;}
 .card-poster img,.rank-thumb img,.detail-poster img,.player img{width:100%;height:100%;object-fit:cover;}
+
+/* 追剧 */
+.card-follow{
+  position:absolute;top:10px;left:10px;z-index:3;
+  font-size:10.5px;letter-spacing:.08em;padding:3px 8px;border-radius:5px;
+  background:rgba(226,172,91,.92);color:#1a1206;font-weight:600;
+}
+.card-badge + .card-follow{left:auto;right:10px;top:10px;}
+.follow-btn{font-size:13.5px;}
+.follow-btn.on{color:var(--gold);border-color:rgba(226,172,91,.6);background:rgba(226,172,91,.12);}
+.follow-btn:hover{transform:translateY(-2px);}
