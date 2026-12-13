@@ -362,11 +362,11 @@
     const next = $("#epNext");
     if (prev) {
       if (ep > 1) { prev.href = `watch.html?id=${w.id}&ep=${ep - 1}`; prev.textContent = "← 上一集"; }
-      else { prev.removeAttribute("href"); prev.textContent = "已是第一集"; prev.style.opacity = ".5"; }
+      else { prev.removeAttribute("href"); prev.textContent = "第一集"; prev.style.opacity = ".5"; }
     }
     if (next) {
       if (ep < w.eps.length) { next.href = `watch.html?id=${w.id}&ep=${ep + 1}`; next.textContent = "下一集 →"; }
-      else { next.removeAttribute("href"); next.textContent = "已是最新一集"; next.style.opacity = ".5"; }
+      else { next.removeAttribute("href"); next.textContent = "最新一集"; next.style.opacity = ".5"; }
     }
 
     $("#watchDesc").textContent = w.desc;
