@@ -346,9 +346,13 @@
       const b = $("#playBtn");
       if (b) b.addEventListener("click", () => { v.play().catch(() => toast("浏览器拦截了自动播放，点画面中间的播放键")); });
     }
-    if (badge) badge.textContent = `演示片段 · ${clip.name}`;
+    if (badge) badge.textContent = clip.real ? `AI 概念片 · ${clip.name}` : `演示片段 · ${clip.name}`;
     const credit = $("#clipCredit");
-    if (credit) credit.textContent = `片段来源：${clip.name}（${clip.credit}）。正式正片尚未制作，此处接入开源素材以演示完整播放链路。`;
+    if (credit) {
+      credit.textContent = clip.real
+        ? `片段来源：${clip.name}，本站 AI 图生视频生成（${clip.credit}）。`
+        : `片段来源：${clip.name}（${clip.credit}）。正式正片尚未制作，此处接入开源素材以演示完整播放链路。`;
+    }
 
     $("#sideEps").innerHTML = w.eps
       .map(

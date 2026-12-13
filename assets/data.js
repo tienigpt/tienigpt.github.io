@@ -19,7 +19,7 @@ const SITE = {
    - Oceans：Video.js 示例素材
    - Flower：MDN CC0 视频 */
 const CLIPS = {
-  changye: { src: "assets/video/changye.mp4", dur: 26, name: "雪夜提灯", credit: "Sintel 片段 · Blender Foundation · CC BY 3.0" },
+  changye: { src: "assets/video/changye.mp4", dur: 10, name: "长夜照孤灯 · AI 概念片", credit: "Seedance 2.0 Fast 图生视频 · 9:16 · 10 秒", real: true },
   changan: { src: "assets/video/changan.mp4", dur: 26, name: "城楼风雪", credit: "Sintel 片段 · Blender Foundation · CC BY 3.0" },
   shihai:  { src: "assets/video/shihai.mp4",  dur: 24, name: "林间异兽", credit: "Big Buck Bunny 片段 · Blender Foundation · CC BY 3.0" },
   cyber:   { src: "assets/video/cyber.mp4",   dur: 10, name: "霓虹深渊", credit: "Jellyfish · test-videos.co.uk" },
