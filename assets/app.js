@@ -13,6 +13,15 @@
   const fmtDur = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
   const byId = (id) => WORKS.find((w) => w.id === id) || WORKS[0];
 
+  /* 响应式图片：jpg 兜底 + 两档 webp */
+  function pic(src, alt, sizes, extra) {
+    const b = src.replace(/\.jpg$/, '');
+    return `<picture>
+      <source type="image/webp" srcset="${b}-640.webp 640w, ${b}-1200.webp 1200w" sizes="${sizes}">
+      <img src="${src}" alt="${alt}" loading="${(extra && extra.eager) ? 'eager' : 'lazy'}" ${(extra && extra.cls) ? `class="${extra.cls}"` : ''}>
+    </picture>`;
+  }
+
   function toast(msg) {
     let t = $(".toast");
     if (!t) {
@@ -42,7 +51,7 @@
         <div class="card-poster">
           ${w.new ? '<span class="card-badge">NEW</span>' : ""}
           <span class="card-score">${w.score.toFixed(1)}</span>
-          <img src="${w.cover}" alt="${w.title} 海报" loading="lazy">
+          ${pic(w.cover, w.title + " 海报", "(max-width:640px) 46vw, (max-width:1080px) 30vw, 280px")}
           <div class="card-caption">
             <h3>${w.title}</h3>
             <p>${w.status} · ${w.tags[0]}</p>
@@ -59,7 +68,7 @@
     return `
       <a class="rank-item" href="work.html?id=${w.id}">
         <span class="rank-no">${pad(i)}</span>
-        <span class="rank-thumb"><img src="${w.cover}" alt="${w.title}" loading="lazy"></span>
+        <span class="rank-thumb">${pic(w.cover, w.title, "92px")}</span>
         <span class="rank-info">
           <h3>${w.title}</h3>
           <p>${w.line}</p>
@@ -130,6 +139,17 @@
       input.addEventListener("input", () => { q = input.value.trim(); render(); });
     }
 
+    let sortBy = "heat";
+    const sortSel = $("#sortSel");
+    if (sortSel) {
+      sortSel.addEventListener("change", () => { sortBy = sortSel.value; render(); });
+    }
+    const SORTERS = {
+      heat: (a, b) => b.heat - a.heat,
+      score: (a, b) => b.score - a.score,
+      new: (a, b) => Number(b.new) - Number(a.new) || b.year - a.year || b.heat - a.heat
+    };
+
     function render() {
       const list = WORKS.filter((w) => {
         const okCat = cat === "全部" || w.cat === cat || w.tags.includes(cat);
@@ -137,6 +157,7 @@
         const okQ = !key || (w.title + w.en + w.tags.join("") + w.desc).toLowerCase().includes(key);
         return okCat && okQ;
       });
+      list.sort(SORTERS[sortBy] || SORTERS.heat);
       grid.innerHTML = list.length
         ? list.map(cardHTML).join("")
         : `<div class="empty">没有找到匹配的剧目，换个关键词试试。</div>`;
@@ -153,10 +174,35 @@
     const w = byId(id);
     document.title = `${w.title} · 天幕漫剧`;
 
+    // 注入结构化数据，便于搜索索引
+    const ld = {
+      "@context": "https://schema.org",
+      "@type": "TVSeries",
+      name: w.title,
+      alternateName: w.en,
+      inLanguage: "zh-CN",
+      genre: w.tags,
+      numberOfEpisodes: w.eps.length,
+      datePublished: String(w.year),
+      image: "https://tienigpt.github.io/" + w.cover,
+      url: "https://tienigpt.github.io/work.html?id=" + w.id,
+      description: w.desc,
+      aggregateRating: { "@type": "AggregateRating", ratingValue: w.score, bestRating: 10, ratingCount: Math.round(w.heat) },
+      actor: w.chars.map((c) => ({ "@type": "Person", name: c.name })),
+      episode: w.eps.map((e, i) => ({
+        "@type": "TVEpisode", episodeNumber: i + 1, name: e[0],
+        duration: "PT" + Math.floor(e[1] / 60) + "M" + (e[1] % 60) + "S"
+      }))
+    };
+    const s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify(ld);
+    document.head.appendChild(s);
+
     root.innerHTML = `
       <div class="detail-bg"><img src="${w.cover}" alt=""></div>
       <div class="wrap detail-inner">
-        <div class="detail-poster"><img src="${w.cover}" alt="${w.title}"></div>
+        <div class="detail-poster">${pic(w.cover, w.title + " 海报", "280px", { eager: true })}</div>
         <div class="detail-main">
           <h1>${w.title}</h1>
           <div class="detail-en">${w.en}</div>
@@ -232,7 +278,7 @@
     $("#wtSub").textContent = `第 ${ep} 集 · ${cur[0]} · ${fmtDur(cur[1])} · 全 ${w.eps.length} 集`;
 
     const img = $("#playerImg");
-    if (img) img.src = w.cover;
+    if (img) img.src = w.cover.replace(".jpg", "-1200.webp");
 
     $("#sideEps").innerHTML = w.eps
       .map(
